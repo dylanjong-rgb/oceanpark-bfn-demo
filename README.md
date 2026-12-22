@@ -10,8 +10,12 @@ backend, no CMS and no real member data. Forms, log-in and sub-pages are shown b
 Read in this order:
 
 1. This README: what the demo is, how to run it, what is real and what is sample.
-2. [`docs/DECISIONS.md`](docs/DECISIONS.md): design decisions made during the demo, with dates and reasons.
-3. The design system in Figma: file [`tDMR7kyx2IAOnMMwyIrgvn`](https://www.figma.com/design/tDMR7kyx2IAOnMMwyIrgvn),
+2. [`docs/HANDOVER.md`](docs/HANDOVER.md): what to do and what not to do when you take over. One page.
+3. The design system site: [`ds/index.html`](ds/index.html). Run the site locally, then open
+   http://127.0.0.1:8765/ds/. Side menu, one page per topic: colour, type, spacing, every component and all motion
+   (with replayable demos). Values are read live from `css/bfn.css`.
+4. [`docs/DECISIONS.md`](docs/DECISIONS.md): design decisions made during the demo, with dates and reasons.
+5. The design system in Figma: file [`tDMR7kyx2IAOnMMwyIrgvn`](https://www.figma.com/design/tDMR7kyx2IAOnMMwyIrgvn),
    page "Design System". Colours, type and components there match `css/bfn.css`.
 
 ## The demo in one table
@@ -48,7 +52,7 @@ to look right.
 | Hero | `#top` | Headline over a photo roller banner (5 photos, 5 s each) with a dot ring that fades toward the edges. |
 | Member dashboard | (in hero) | A tilted sample member score and chart at the bottom of the hero, to show what members see after log-in. |
 | Partner strip | | "An initiative of Ocean Park Corporation", with placeholder partner logos. |
-| About | `#about` | What the scheme is and its three goals. |
+| About | `#about` | Centred intro: a growth row (seed, sprout, sapling, tree = self-assessment and the three tiers) drawn in dots, then title, two paragraphs and a link. |
 | Why join | `#why` | Member benefits. |
 | Scheme | `#tiers` | The three tiers: Supporter, Partner, Champion, each with its own pixel illustration. |
 | How to join | `#join` | Steps from sign-up to first recognition. |
@@ -69,6 +73,9 @@ css/bfn.css       all styles; design tokens are at the top (:root)
 js/app.js         motion and interactions (vanilla JS, no framework)
 js/i18n.js        Traditional and Simplified Chinese strings, keyed by data-i18n
 img/              demo photos, Ocean Park logo, CREDITS.txt
+ds/               design system site (index.html, ds.css, ds.js; art-data.js is generated)
+tools/            build-art-data.py: copies the pixel-art maps from js/app.js into ds/art-data.js
+docs/HANDOVER.md  do and don't list for whoever takes over
 docs/DECISIONS.md design decision log
 ```
 
@@ -78,7 +85,7 @@ docs/DECISIONS.md design decision log
   `js/i18n.js` maps each key to `[Traditional, Simplified]`. Strings built in JavaScript (mega menu, banner captions)
   hold all three languages inline and read `window.BFN_LANG`.
 - **Motion.** `js/app.js` is one file with small helpers at the top (`$`, `$$`, `make`, a `Spring` class, a shared
-  frame ticker) and one function per feature below them (`rollerBanner`, `megaMenu`, `heroHalftone`, `tierArt`,
+  frame ticker) and one function per feature below them (`rollerBanner`, `megaMenu`, `heroHalftone`, `tierArt`, `aboutGrowth`,
   `headerScrollBar` and so on). The init list at the bottom of the file shows what runs and in what order.
 - **Breakpoints.** Desktop above 1024 px. Tablet 769 to 1024 px. Phone 768 px and below. Hover effects only run on
   devices with a real pointer.
@@ -93,7 +100,8 @@ docs/DECISIONS.md design decision log
 | Type | Poppins; Noto Sans TC / SC for Chinese; Bebas Neue for stamps | |
 
 Rule: one blue family for the whole page, lime as the only accent. Do not add other colours unless they carry meaning.
-The full set is in `css/bfn.css` `:root` and on the Figma "Design System" page.
+The full set is in `css/bfn.css` `:root` (colours, gradients, radius, `--ease-*` and `--dur-*` motion tokens) and is
+documented page by page in the design system site, [`ds/`](ds/index.html).
 
 ## Images and licences
 

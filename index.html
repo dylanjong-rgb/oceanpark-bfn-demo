@@ -61,7 +61,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
     </header>
 
     <div class="hero__copy">
-      <div data-hero="pill"><span class="pill pill--glass" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5c3 2.2 4.5 4.6 4.5 7A4.5 4.5 0 0 1 3.5 8.5c0-2.4 1.5-4.8 4.5-7Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="hero.pill">A corporate recognition scheme by Ocean Park</span></span></div>
+      <div data-hero="pill"><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5c3 2.2 4.5 4.6 4.5 7A4.5 4.5 0 0 1 3.5 8.5c0-2.4 1.5-4.8 4.5-7Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v8" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="hero.pill">A corporate recognition scheme by Ocean Park</span></span></div>
       <h1 class="h1" data-hero="title" data-mask data-i18n="hero.title">Business that gives back to nature</h1>
       <p class="body-l" data-hero="lead" data-i18n="hero.lead">Join Hong Kong companies acting for biodiversity. Take the free self-assessment, get recognised in one of three tiers, and take part in conservation work with Ocean Park.</p>
       <div class="hero__actions" data-hero="actions">
@@ -133,22 +133,20 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
 
 <!-- ============ ABOUT ============ -->
 <section class="section px-page" id="about">
-  <div class="about" data-reveal="block">
-    <div class="about__copy">
-      <div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.2" stroke="#1a5edb" stroke-width="1.5" stroke-linecap="round"/></svg></span><span data-i18n="about.pill">About us</span></span></div>
-      <h2 class="h2" data-i18n="about.title">Ocean Park has cared for Hong Kong's nature for nearly 50 years. Now we are asking business to join in.</h2>
-      <p class="body-l muted" data-i18n="about.lead">Business for Nature is a corporate recognition scheme run by Ocean Park Corporation. It gives companies a clear way to act for biodiversity, to show that work, and to do it alongside Ocean Park's conservation teams.</p>
-      <ol class="about__goals">
-        <li class="dashes-x"><span class="about__n">01</span><div><h3 class="title-m" data-i18n="about.g1t">Turn intent into action</h3><p class="body-m muted" data-i18n="about.g1p">A simple self-assessment and three tiers give every company a next step, whatever its size.</p></div></li>
-        <li class="dashes-x"><span class="about__n">02</span><div><h3 class="title-m" data-i18n="about.g2t">Speak the same language as reporting</h3><p class="body-m muted" data-i18n="about.g2p">Criteria follow TNFD and Hong Kong's Biodiversity Strategy and Action Plan, so the work counts in your disclosures too.</p></div></li>
-        <li class="dashes-x"><span class="about__n">03</span><div><h3 class="title-m" data-i18n="about.g3t">Work beside the people who do conservation</h3><p class="body-m muted" data-i18n="about.g3p">Members join field days, talks and projects with Ocean Park and the Ocean Park Conservation Foundation.</p></div></li>
-      </ol>
-      <a class="btn btn--dark" href="#" data-btn="dark" style="margin-top:2rem" data-i18n="about.cta">More about the scheme</a>
+  <div class="about dashes-x" data-about data-heading>
+    <div class="about__pill" data-rise style="--d:0"><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.2" stroke="#1a5edb" stroke-width="1.5" stroke-linecap="round"/></svg></span><span data-i18n="about.pill">About us</span></span></div>
+    <h2 class="h2 about__title" data-mask data-i18n="about.title">Ocean Park has cared for Hong Kong's nature for nearly 50 years. Now we are asking business to join in.</h2>
+    <div class="about__text body-m muted" data-rise style="--d:4">
+      <p data-i18n="about.lead">Business for Nature is a corporate recognition scheme run by Ocean Park Corporation. It gives companies a clear way to act for biodiversity, to show that work, and to do it alongside Ocean Park's conservation teams.</p>
+      <p data-i18n="about.lead2">Start with a short self-assessment, then grow through three tiers. The criteria follow TNFD and Hong Kong's Biodiversity Strategy and Action Plan, and members join field days, talks and projects with Ocean Park and the Ocean Park Conservation Foundation.</p>
     </div>
-    <figure class="about__media">
-      <img src="img/about-mangrove.jpg" alt="Mangrove trees standing in calm water" loading="lazy" width="1200" height="800">
-      <figcaption class="about__badge"><img src="img/op-logo-50.webp" alt="" width="823" height="283"><span><b data-i18n="about.badge1">Since 1977</b><span data-i18n="about.badge2">Ocean Park Corporation, Hong Kong</span></span></figcaption>
-    </figure>
+    <ol class="grow" aria-label="From first step to Champion: a plant growing in four stages">
+      <li class="grow__stage" style="--i:0"><svg data-growth="seed" aria-hidden="true"></svg><span class="grow__label"><span class="grow__n">01</span><span data-i18n="about.s1">Self-assessment</span></span></li>
+      <li class="grow__stage" style="--i:1"><svg data-growth="sprout" aria-hidden="true"></svg><span class="grow__label"><span class="grow__n">02</span><span data-i18n="about.s2">Supporter</span></span></li>
+      <li class="grow__stage" style="--i:2"><svg data-growth="sapling" aria-hidden="true"></svg><span class="grow__label"><span class="grow__n">03</span><span data-i18n="about.s3">Partner</span></span></li>
+      <li class="grow__stage" style="--i:3"><svg data-growth="tree" aria-hidden="true"></svg><span class="grow__label"><span class="grow__n">04</span><span data-i18n="about.s4">Champion</span></span></li>
+    </ol>
+    <a class="about__cta" href="#tiers" data-rise style="--d:14"><span data-i18n="about.cta">More about the scheme</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -252,7 +250,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
     <canvas data-flow="left" aria-hidden="true"></canvas>
     <canvas data-flow="right" aria-hidden="true"></canvas>
     <div class="steps-head" data-reveal="block">
-      <span class="pill pill--glass" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="steps.pill">How to join</span></span>
+      <span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="steps.pill">How to join</span></span>
       <h2 class="h2" data-i18n="steps.title">About four weeks from sign-up to your first recognition.</h2>
     </div>
     <ol class="steps" data-steps>
@@ -326,7 +324,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
         <path d="M679 94.6L482.6 208V434.8M548 94.6L744.4 208V434.8M417 245.8L613.5 359.2 810 245.8M744.4 132.4L548 245.8V472.6M482.6 132.4L679 245.8V472.6M417 321.4L613.5 434.8 810 321.4" stroke="#fff" stroke-opacity=".3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </svg>
-    <span class="pill pill--glass" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="dir.pill">Member directory</span></span>
+    <span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="dir.pill">Member directory</span></span>
     <div style="width:19.5rem">
       <h3 class="h3" data-i18n="dir.title">Find who is already acting</h3>
       <p class="body-m" style="padding:1rem 0 2rem" data-i18n="dir.p">Search members by industry, district and tier. Every listing links to the company's actions and stories.</p>
@@ -334,7 +332,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
     </div>
   </article>
   <article class="impact" data-reveal="block" data-delay="90">
-    <span class="pill pill--soft" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 13.5h12M4 11V7M8 11V3M12 11V5.5" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="impact.pill">Impact so far</span></span>
+    <span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 13.5h12M4 11V7M8 11V3M12 11V5.5" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="impact.pill">Impact so far</span></span>
     <div class="impact__row"><p class="fig-xl nowrap" data-count>41,000</p><p class="body-m muted" style="width:15.5rem" data-i18n="impact.p">volunteer hours by member staff since the scheme began. Demo figure.</p></div>
     <div style="width:100%">
       <p class="body-s muted" data-i18n="impact.split">128 members by tier</p>
@@ -387,7 +385,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
   <div class="nl" data-reveal="block">
     <div class="nl__copy">
       <div>
-        <span class="pill pill--soft" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span data-i18n="nl.pill">Nature notes</span></span>
+        <span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span data-i18n="nl.pill">Nature notes</span></span>
         <h2 class="h3" data-i18n="nl.title">One short email on business and nature, once a month</h2>
         <p class="body-m muted lead" data-i18n="nl.p">New activities, member stories and one practical guide. From Ocean Park's conservation team.</p>
       </div>

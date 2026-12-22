@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BfN design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/bfn.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<div class="ds">
+
+<!-- ======================= SIDE MENU ======================= -->
+<nav class="ds-nav" aria-label="Design system">
+  <div class="ds-brand">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="5" height="8" rx="1.6" fill="#fff"/><rect x="8.5" y="7" width="5" height="14" rx="1.6" fill="#fff"/><rect x="16" y="1" width="5" height="20" rx="1.6" fill="#daff60"/></svg>
+    <div><b>Business for Nature</b><span>Design system · v1.0 · Dec 2026</span></div>
+  </div>
+  <input class="ds-search" type="search" placeholder="Search the system" aria-label="Search the design system">
+  <div class="ds-group"><p>Start</p>
+    <a href="#overview">Overview</a>
+    <a href="#principles">Design principles</a>
+    <a href="#rules">Rules in one page</a>
+  </div>
+  <div class="ds-group"><p>Foundations</p>
+    <a href="#colour">Colour</a>
+    <a href="#gradients">Gradients</a>
+    <a href="#type">Typography</a>
+    <a href="#layout">Layout and spacing</a>
+    <a href="#radius">Radius and shape</a>
+    <a href="#icons">Icons and logo</a>
+    <a href="#imagery">Photography</a>
+    <a href="#pixel">Pixel art</a>
+  </div>
+  <div class="ds-group"><p>Components</p>
+    <a href="#pill">Pill</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#links">Text links</a>
+    <a href="#shead">Section header</a>
+    <a href="#header">Header and nav</a>
+    <a href="#mega">Mega menu</a>
+    <a href="#cards">Cards</a>
+    <a href="#forms">Forms and inputs</a>
+    <a href="#floating">Floating elements</a>
+    <a href="#footer">Footer</a>
+  </div>
+  <div class="ds-group"><p>Motion</p>
+    <a href="#motion">Motion principles</a>
+    <a href="#easing">Easing and duration</a>
+    <a href="#springs">Springs</a>
+    <a href="#entrance">Entrance</a>
+    <a href="#hover">Hover and focus</a>
+    <a href="#scroll">Scroll</a>
+    <a href="#signature">Signature moments</a>
+    <a href="#reduced">Reduced motion</a>
+  </div>
+  <div class="ds-group"><p>Content</p>
+    <a href="#languages">Languages</a>
+    <a href="#writing">Writing</a>
+    <a href="#a11y">Accessibility</a>
+  </div>
+  <p class="ds-back">← <a href="../index.html">Back to the homepage</a></p>
+</nav>
+
+<main class="ds-main">
+
+<!-- ======================= START ======================= -->
+<section class="ds-page" id="overview">
+  <p class="ds-crumb">Start</p>
+  <h1>Business for Nature design system</h1>
+  <p class="ds-lead">Everything the Business for Nature homepage is made of: colours, type, spacing, components and motion. Every value on these pages is read from the site's own stylesheet, so the docs and the site are always the same.</p>
+  <div class="ds-grid ds-grid--3">
+    <a class="ds-card dsx-lift" href="#colour"><p class="eyebrow link">Foundations</p><p class="title-m" style="padding-top:.75rem">One blue family, one lime accent</p><p class="body-s muted" style="padding-top:.5rem">Colour, gradients, type, spacing, radius, icons, photos and pixel art.</p></a>
+    <a class="ds-card dsx-lift" href="#pill"><p class="eyebrow link">Components</p><p class="title-m" style="padding-top:.75rem">Ten parts, used everywhere</p><p class="body-s muted" style="padding-top:.5rem">Pill, buttons, links, section header, header, mega menu, cards, forms, floating, footer.</p></a>
+    <a class="ds-card dsx-lift" href="#motion"><p class="eyebrow link">Motion</p><p class="title-m" style="padding-top:.75rem">Calm springs, one rhythm</p><p class="body-s muted" style="padding-top:.5rem">Three springs, three curves, and the rules for entrance, hover and scroll. Every demo can be replayed.</p></a>
+  </div>
+  <h2>Where things live</h2>
+  <table class="ds-table">
+    <tr><th>What</th><th>File</th><th>Notes</th></tr>
+    <tr><td>Tokens</td><td><code>css/bfn.css</code> <code>:root</code></td><td>Colours, gradients, radius, fonts, easing and duration. Change a value here and the site and these docs follow.</td></tr>
+    <tr><td>Component styles</td><td><code>css/bfn.css</code></td><td>One block per component, in page order. Each block has a comment header.</td></tr>
+    <tr><td>Motion</td><td><code>js/app.js</code></td><td>One function per effect (for example <code>rollerBanner</code>, <code>megaMenu</code>, <code>tierArt</code>). Springs are <code>SPRING.calm / slow / quick</code>.</td></tr>
+    <tr><td>Translations</td><td><code>js/i18n.js</code></td><td>Key → [Traditional, Simplified]. English stays in the HTML.</td></tr>
+    <tr><td>Figma</td><td>file <code>tDMR7kyx2IAOnMMwyIrgvn</code>, page "Design System"</td><td>Same tokens as Figma variables (BfN · Primitives / Semantic).</td></tr>
+    <tr><td>This site</td><td><code>ds/</code></td><td><code>ds/art-data.js</code> is generated: run <code>python tools/build-art-data.py .</code> after changing pixel art.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="principles">
+  <p class="ds-crumb">Start</p>
+  <h1>Design principles</h1>
+  <p class="ds-lead">Five ideas every page and every change should follow.</p>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-card"><p class="title-m">1. Nature first, brand second</p><p class="body-m muted" style="padding-top:.5rem">Photos of Hong Kong's nature should read clearly. Effects sit around them, never on top of the subject.</p></div>
+    <div class="ds-card"><p class="title-m">2. One blue family</p><p class="body-m muted" style="padding-top:.5rem">Ocean Park's blues carry the whole page, from deep navy to the palest tint. Lime is the single accent, used for the main action and "you are here".</p></div>
+    <div class="ds-card"><p class="title-m">3. Show progress, not decoration</p><p class="body-m muted" style="padding-top:.5rem">Graphics explain the scheme: tiers grow, scores count up, steps light up. A graphic that means nothing does not go in.</p></div>
+    <div class="ds-card"><p class="title-m">4. Calm motion</p><p class="body-m muted" style="padding-top:.5rem">Things arrive with soft springs, once. Nothing loops for attention except the hero banner and the dot ring.</p></div>
+    <div class="ds-card"><p class="title-m">5. The same in three languages</p><p class="body-m muted" style="padding-top:.5rem">English, Traditional and Simplified Chinese get the same layout and the same care. Chinese is never squeezed into English widths.</p></div>
+    <div class="ds-card"><p class="title-m">6. Everyone can use it</p><p class="body-m muted" style="padding-top:.5rem">Keyboard reachable, visible focus, readable contrast, and no motion for people who ask for none.</p></div>
+  </div>
+</section>
+
+<section class="ds-page" id="rules">
+  <p class="ds-crumb">Start</p>
+  <h1>Rules in one page</h1>
+  <p class="ds-lead">The short version. The full hand-over list is in <code>docs/HANDOVER.md</code>.</p>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-do"><b>Do</b><ul class="ds-list">
+      <li>Use tokens (<code>var(--brand)</code>, <code>var(--r-card)</code>, <code>var(--ease-out)</code>), never raw values.</li>
+      <li>Start every section with the section header: dashed rule, white pill, H2.</li>
+      <li>Use the white pill for every eyebrow, on light and dark backgrounds.</li>
+      <li>Use lime only for the main action, the active state and small highlights.</li>
+      <li>Use <code>SPRING.calm</code>, <code>slow</code> or <code>quick</code> for motion in JS.</li>
+      <li>Add every new string to <code>js/i18n.js</code> in both Chinese scripts.</li>
+      <li>Check 390 and 1440 px in all three languages before you push.</li>
+    </ul></div>
+    <div class="ds-dont"><b>Don't</b><ul class="ds-list">
+      <li>Add colours outside the blue family (no green, orange or purple accents).</li>
+      <li>Put lime text on white, or lime as a large background.</li>
+      <li>Invent new font sizes. Use the type scale.</li>
+      <li>Cover the hero photos with heavy effects or a strong tint.</li>
+      <li>Loop or bounce things for attention.</li>
+      <li>Add an animation that still moves when reduced motion is on.</li>
+      <li>Let anything make the page scroll sideways.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ======================= FOUNDATIONS ======================= -->
+<section class="ds-page" id="colour">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Colour</h1>
+  <p class="ds-lead">The palette comes from Ocean Park: blue <code>#1A5EDB</code> and <code>#0055B2</code>, with lime <code>#DAFF60</code>. Use the semantic tokens in components; use primitives only when no semantic token fits. Click a swatch to copy it.</p>
+  <h2>Semantic</h2>
+  <p class="ds-t">What a colour is for. Components use these names.</p>
+  <div class="ds-grid ds-grid--4" data-swatches="--page|page_background --surface|cards_and_panels --soft|soft_fills --ink|main_text --muted|secondary_text --faint|hints,_partner_names --line|hairlines --dashed|dashed_rules --brand|brand_blue --brand-deep|dark_blocks --link|links_and_numbers --lime|accent --on-dark|text_on_blue --on-dark-soft|soft_text_on_blue --on-dark-muted|muted_text_on_blue"></div>
+  <h2>Blue family</h2>
+  <p class="ds-t">Eleven steps from near-black navy to the page tint. The page is built from these.</p>
+  <div class="ds-grid ds-grid--6" data-swatches="--blue-950 --blue-900 --blue-800 --blue-700 --blue-600 --blue-500 --blue-400 --blue-300 --blue-200 --blue-100 --blue-50"></div>
+  <h2>Neutral, accent and status</h2>
+  <div class="ds-grid ds-grid--6" data-swatches="--neutral-900 --neutral-600 --neutral-400 --neutral-200 --lime-400 --lime-600 --green|status_only --amber|status_only --red|errors_only --hero-tint|hero_photo_tint"></div>
+  <h2>Tier colours</h2>
+  <p class="ds-t">Each tier gets deeper as it goes up. The About growth row uses the same order, with one lighter step for the seed.</p>
+  <div class="ds-grid ds-grid--3" data-swatches="--tier-1|Supporter --tier-2|Partner --tier-3|Champion"></div>
+  <h2>Rules</h2>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-do"><b>Do</b>Lime on ink or on blue: primary button, active nav dot, progress, highlights. Text on blue uses <code>--on-dark</code>, <code>--on-dark-soft</code> or <code>--on-dark-muted</code>.</div>
+    <div class="ds-dont"><b>Don't</b>Lime text on white or the page tint (it fails contrast). Green, amber and red only for status (for example a form error), never for decoration.</div>
+  </div>
+</section>
+
+<section class="ds-page" id="gradients">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Gradients</h1>
+  <p class="ds-lead">Gradients are part of the blue family: deep at the top or bottom, lighter where content sits. Each has one job. Don't make new ones; pick the nearest.</p>
+  <div class="ds-grid ds-grid--3" data-swatches="--g-hero|hero,_preloader --g-dash|member_dashboard --g-recall|dark_bento_card --g-steps|how-to-join_block --g-tile-1|Supporter_tile --g-tile-2|Partner_tile --g-tile-3|Champion_tile --g-bar|chart_bars --g-blue-card|blue_cards,_demo_tiles --g-news|newsletter_panel --g-footer|footer --g-wordmark-fade|footer_wordmark_fade"></div>
+</section>
+
+<section class="ds-page" id="type">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Typography</h1>
+  <p class="ds-lead">Poppins for Latin text, Noto Sans TC and SC for Chinese, Bebas Neue for stamps only. Sizes below are measured live at the 1440 px design width. On the site, rem scales with the screen: 1440 / 1024 / 768 / 390 are the design frames.</p>
+  <div class="ds-card">
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>H1</b><code>.h1</code></p><p class="ds-type__sample h1">Business that gives back</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>H2</b><code>.h2</code></p><p class="ds-type__sample h2">Three tiers. Start where you are.</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>H3</b><code>.h3</code></p><p class="ds-type__sample h3">Coming up for members</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Title L</b><code>.title-l</code></p><p class="ds-type__sample title-l">Ocean Park and conservation</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Title M</b><code>.title-m</code></p><p class="ds-type__sample title-m">Progress you can measure</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Body L</b><code>.body-l</code></p><p class="ds-type__sample body-l">Business for Nature gives companies a clear way to act for biodiversity.</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Body M</b><code>.body-m</code></p><p class="ds-type__sample body-m">Every action you log counts towards your tier. Your dashboard shows each quarter against the next tier.</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Body S</b><code>.body-s</code></p><p class="ds-type__sample body-s">Captions, labels and small print.</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>UI</b><code>.ui</code></p><p class="ds-type__sample ui">Navigation and controls</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Eyebrow</b><code>.eyebrow</code></p><p class="ds-type__sample eyebrow">Member dashboard</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Figure XL</b><code>.fig-xl</code></p><p class="ds-type__sample fig-xl">128</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Figure L</b><code>.fig-l</code></p><p class="ds-type__sample fig-l">72/100</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Figure M</b><code>.fig-m</code></p><p class="ds-type__sample fig-m">30+</p></div>
+    <div class="ds-type" data-type><p class="ds-type__meta"><b>Stamp</b><code>.stamp</code> (Bebas Neue)</p><p class="ds-type__sample stamp" style="font-size:2.5rem">TIER 1</p></div>
+  </div>
+  <h2>Chinese</h2>
+  <p class="ds-t">For Traditional and Simplified Chinese the headings drop negative tracking and open the line height to 1.2; body text gets +0.02em tracking. Long Chinese titles get a wider box than the English one (for example About: 62rem).</p>
+  <div class="ds-card"><p class="h2" style="letter-spacing:0;line-height:1.2">海洋公園守護香港自然近 50 年</p><p class="body-m muted" style="letter-spacing:.02em;padding-top:1rem">「與自然同行企業計劃」是海洋公園公司推出的企業認可計劃。</p></div>
+  <h2>Rules</h2>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-do"><b>Do</b>Weight 500 for headings and titles, 300 for big figures, 400 for body. Figures use the fig styles so they count up the same way.</div>
+    <div class="ds-dont"><b>Don't</b>Bold (700) anywhere, 600 beyond small labels (eyebrow, numbers, logo name), Bebas Neue for anything but stamps (tier tags), or new sizes between steps.</div>
+  </div>
+</section>
+
+<section class="ds-page" id="layout">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Layout and spacing</h1>
+  <p class="ds-lead">One content column of 85rem (1360 px at 1440), centred, with 2.5rem side padding. Below 1024 px the side padding is 1.25rem.</p>
+  <h2>Page shell</h2>
+  <table class="ds-table">
+    <tr><th>Token or class</th><th>Value</th><th>Use</th></tr>
+    <tr><td><code>.px-page</code></td><td>max(2.5rem, (100% − 85rem) / 2); 1.25rem ≤ 1024</td><td>Side padding of every section.</td></tr>
+    <tr><td><code>.section</code></td><td>7rem top · 5rem ≤ 1024 · 3.5rem ≤ 560</td><td>Space between sections.</td></tr>
+    <tr><td><code>.shead</code></td><td>2rem top · 3rem bottom (1.5 / 2.5 ≤ 1024; 1 / 2 ≤ 560)</td><td>Dashed rule → pill → title → content.</td></tr>
+    <tr><td>Grid gap</td><td>1.25rem</td><td>Between cards in bento, rails and grids.</td></tr>
+    <tr><td>Card padding</td><td>2rem (1.5rem ≤ 560)</td><td>Inside cards and bento tiles.</td></tr>
+  </table>
+  <h2>Spacing steps</h2>
+  <p class="ds-t">Use these steps only. They come from the 1440 design frame.</p>
+  <div class="ds-card">
+    <div class="ds-space"><code>.25rem</code><span>4 px</span><i style="width:.25rem"></i></div>
+    <div class="ds-space"><code>.5rem</code><span>8 px</span><i style="width:.5rem"></i></div>
+    <div class="ds-space"><code>.75rem</code><span>12 px</span><i style="width:.75rem"></i></div>
+    <div class="ds-space"><code>1rem</code><span>16 px</span><i style="width:1rem"></i></div>
+    <div class="ds-space"><code>1.25rem</code><span>20 px</span><i style="width:1.25rem"></i></div>
+    <div class="ds-space"><code>1.5rem</code><span>24 px</span><i style="width:1.5rem"></i></div>
+    <div class="ds-space"><code>2rem</code><span>32 px</span><i style="width:2rem"></i></div>
+    <div class="ds-space"><code>2.5rem</code><span>40 px</span><i style="width:2.5rem"></i></div>
+    <div class="ds-space"><code>3rem</code><span>48 px</span><i style="width:3rem"></i></div>
+    <div class="ds-space"><code>3.5rem</code><span>56 px</span><i style="width:3.5rem"></i></div>
+    <div class="ds-space"><code>5rem</code><span>80 px</span><i style="width:5rem"></i></div>
+    <div class="ds-space"><code>7rem</code><span>112 px</span><i style="width:7rem"></i></div>
+  </div>
+  <h2>Breakpoints</h2>
+  <table class="ds-table">
+    <tr><th>Frame</th><th>Width</th><th>What changes</th></tr>
+    <tr><td>Desktop</td><td>above 1024</td><td>Full nav with mega menu, hover effects, cursor dots. rem = width / 90 (capped at 1920).</td></tr>
+    <tr><td>Laptop / tablet</td><td>769 – 1024</td><td>Side padding 1.25rem, smaller H2, no hover-only effects.</td></tr>
+    <tr><td>Tablet portrait</td><td>561 – 768</td><td>Menu button and full-screen sheet; section headers centre; rails scroll sideways.</td></tr>
+    <tr><td>Phone</td><td>560 and below</td><td>One column; designed at 390 wide.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="radius">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Radius and shape</h1>
+  <p class="ds-lead">Soft, generous corners. Controls are fully round; containers step up in size with what they hold.</p>
+  <div class="ds-grid ds-grid--4">
+    <div class="ds-radius" style="border-radius:var(--r-xs)"><span><b>--r-xs</b>6 px · tags, focus rings</span></div>
+    <div class="ds-radius" style="border-radius:var(--r-tile)"><span><b>--r-tile</b>8 px · art tiles, menu items</span></div>
+    <div class="ds-radius" style="border-radius:var(--r-control)"><span><b>--r-control</b>12 px · inputs, options, small panels</span></div>
+    <div class="ds-radius" style="border-radius:var(--r-panel)"><span><b>--r-panel</b>16 px · inner panels, images in cards</span></div>
+    <div class="ds-radius" style="border-radius:var(--r-card)"><span><b>--r-card</b>24 px · cards, bento, blocks</span></div>
+    <div class="ds-radius" style="border-radius:var(--r-card-closed)"><span><b>--r-card-closed</b>40 px · page cover over the footer</span></div>
+    <div class="ds-radius" style="border-radius:99rem"><span><b>99rem</b>pills, buttons, language switch</span></div>
+    <div class="ds-radius" style="border-radius:50%;place-items:center;text-align:center"><span><b>50%</b>dots, icon buttons</span></div>
+  </div>
+  <h2>Lines</h2>
+  <p class="ds-t">Two kinds only: a 1 px solid hairline (<code>--line</code>) inside cards, and the dashed rule (<code>.dashes-x</code> / <code>.dashes-y</code>, 2 px dash, 1 px gap, <code>--dashed</code>) between sections and on timelines.</p>
+  <div class="ds-card"><div class="dashes-x" style="padding-top:1rem"><p class="body-s muted">.dashes-x</p></div><div style="border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1rem"><p class="body-s muted">1px solid var(--line)</p></div></div>
+</section>
+
+<section class="ds-page" id="icons">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Icons and logo</h1>
+  <p class="ds-lead">Line icons drawn on a 16 × 16 grid, 1.3 px stroke, round caps and joins. Blue <code>#1A5EDB</code> on light, <code>currentColor</code> inside buttons.</p>
+  <div class="ds-card"><div class="ds-row" style="gap:2rem;color:var(--brand)">
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.2" stroke="#1a5edb" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6L8 2Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="9" width="3" height="5.5" rx="1" stroke="#1a5edb" stroke-width="1.3"/><rect x="6.5" y="5.5" width="3" height="9" rx="1" stroke="#1a5edb" stroke-width="1.3"/><rect x="11.5" y="1.5" width="3" height="13" rx="1" stroke="#1a5edb" stroke-width="1.3"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M8 1.5c3 2.2 4.5 4.6 4.5 7A4.5 4.5 0 0 1 3.5 8.5c0-2.4 1.5-4.8 4.5-7Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v8" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="#1a5edb" stroke-width="1.3"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M2 3.5h12v9H2z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 7h6M5 9.5h4" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M2 13.5h12M4 11V7M8 11V3M12 11V5.5" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg>
+  </div><p class="body-s muted" style="padding-top:1rem">info · star · tiers · leaf · arrow · search · calendar · mail · story · chart</p></div>
+  <h2>The scheme mark</h2>
+  <p class="ds-t">Three rising bars: the three tiers. The tallest is lime. Used in the header, the preloader and the scroll bar. The Ocean Park logo is a client asset and is not used in the page chrome.</p>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-card ds-card--hero"><div class="logo"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="5" height="8" rx="1.6" fill="#fff"/><rect x="8.5" y="7" width="5" height="14" rx="1.6" fill="#fff"/><rect x="16" y="1" width="5" height="20" rx="1.6" fill="#daff60"/></svg><span class="logo__text"><span class="logo__name">Business for Nature</span><span class="logo__by">by Ocean Park Corporation</span></span></div></div>
+    <div class="ds-dont"><b>Don't</b>Recolour the bars, put the mark on a white plate, or set the Ocean Park logo next to it in the header.</div>
+  </div>
+</section>
+
+<section class="ds-page" id="imagery">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Photography</h1>
+  <p class="ds-lead">Real Hong Kong nature and people doing conservation work. In production these come from Ocean Park's library (the RFQ allows up to 50 photos). The demo uses Unsplash stand-ins, listed in <code>img/CREDITS.txt</code>.</p>
+  <div class="ds-grid ds-grid--3">
+    <img src="../img/hero-coral.jpg" alt="Coral reef" style="width:100%;height:12rem;object-fit:cover;border-radius:var(--r-panel)">
+    <img src="../img/hero-cleanup.jpg" alt="Beach clean-up" style="width:100%;height:12rem;object-fit:cover;border-radius:var(--r-panel)">
+    <img src="../img/about-mangrove.jpg" alt="Mangrove" style="width:100%;height:12rem;object-fit:cover;border-radius:var(--r-panel)">
+  </div>
+  <h2>Treatment</h2>
+  <table class="ds-table">
+    <tr><th>Where</th><th>Treatment</th></tr>
+    <tr><td>Hero banner</td><td>Photo at 74% opacity over the hero gradient, <code>--hero-tint</code> in <code>color</code> blend at 55%, centre faded by a radial mask so the headline stays readable. 5 s per photo, 1.6 s crossfade, slow 1.08 → 1 push-in.</td></tr>
+    <tr><td>Mega menu</td><td>Full colour, 15rem tall, <code>--r-tile</code>, dark fade at the bottom for the caption; scales 1.12 → 1 on open.</td></tr>
+  </table>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-do"><b>Do</b>Pick photos with a clear subject and space for text. Keep the subject away from the centre in the hero.</div>
+    <div class="ds-dont"><b>Don't</b>Use stock with logos, staged handshakes, or animals in captivity shown as if wild.</div>
+  </div>
+</section>
+
+<section class="ds-page" id="pixel">
+  <p class="ds-crumb">Foundations</p>
+  <h1>Pixel art</h1>
+  <p class="ds-lead">Pictures drawn on a dot grid, 14 px pitch. Empty cells are faint 1 px dots; filled cells grow to 5 px. Every picture has a meaning in the scheme.</p>
+  <h2>Tier art</h2>
+  <p class="ds-t">32 × 22 grid, white dots on the tier tile gradient. Supporter: hands holding a seedling. Partner: two hands clasping, a leaf grows from the handshake. Champion: a lighthouse with light beams.</p>
+  <div class="ds-pix">
+    <figure><div class="ds-pix__tile" style="background:var(--g-tile-1)"><svg width="300" data-pix="tier.supporter"></svg></div>Supporter</figure>
+    <figure><div class="ds-pix__tile" style="background:var(--g-tile-2)"><svg width="300" data-pix="tier.partner"></svg></div>Partner</figure>
+    <figure><div class="ds-pix__tile" style="background:var(--g-tile-3)"><svg width="300" data-pix="tier.champion"></svg></div>Champion</figure>
+  </div>
+  <h2>Growth row (About)</h2>
+  <p class="ds-t">13 columns wide, height grows with the stage. Seed → sprout → sapling → tree = self-assessment, Supporter, Partner, Champion. Blue deepens per stage.</p>
+  <div class="ds-pix">
+    <figure><svg width="110" data-pix="grow.seed" data-color="#a3c6f6"></svg>01 Self-assessment</figure>
+    <figure><svg width="110" data-pix="grow.sprout" data-color="#6fa3f0"></svg>02 Supporter</figure>
+    <figure><svg width="110" data-pix="grow.sapling" data-color="#1a5edb"></svg>03 Partner</figure>
+    <figure><svg width="110" data-pix="grow.tree" data-color="#062a5e"></svg>04 Champion</figure>
+  </div>
+  <div class="ds-note"><b>To change a picture:</b> edit the map in <code>js/app.js</code> (<code>ART</code> or <code>GROW_ART</code>; <code>#</code> = filled, <code>.</code> = empty, all rows the same length), then run <code>python tools/build-art-data.py .</code> so this page updates.</div>
+</section>
+
+<!-- ======================= COMPONENTS ======================= -->
+<section class="ds-page" id="pill">
+  <p class="ds-crumb">Components</p>
+  <h1>Pill</h1>
+  <p class="ds-lead">The eyebrow above every section title. One style everywhere: white, hairline border, blue line icon, ink label. Hover the pills to see the icon nudge.</p>
+  <div class="ds-card"><div class="ds-row">
+    <span class="pill pill--light dsx-pill" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.2" stroke="#1a5edb" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>About us</span></span>
+    <span class="pill pill--light dsx-pill" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6L8 2Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span>Why join</span></span>
+    <span class="pill pill--light dsx-pill" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="9" width="3" height="5.5" rx="1" stroke="#1a5edb" stroke-width="1.3"/><rect x="6.5" y="5.5" width="3" height="9" rx="1" stroke="#1a5edb" stroke-width="1.3"/><rect x="11.5" y="1.5" width="3" height="13" rx="1" stroke="#1a5edb" stroke-width="1.3"/></svg></span><span>The scheme</span></span>
+  </div></div>
+  <div class="ds-card ds-card--dark"><div class="ds-row"><span class="pill pill--light dsx-pill" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5c3 2.2 4.5 4.6 4.5 7A4.5 4.5 0 0 1 3.5 8.5c0-2.4 1.5-4.8 4.5-7Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v8" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>A corporate recognition scheme by Ocean Park</span></span><p class="body-s on-dark-soft">Same white pill on blue: hero, how to join, directory.</p></div></div>
+  <table class="ds-table">
+    <tr><th>Part</th><th>Spec</th></tr>
+    <tr><td>Class</td><td><code>.pill.pill--light</code> + <code>data-pill</code>; icon in <code>[data-pill-icon]</code></td></tr>
+    <tr><td>Size</td><td>34 px tall · padding 0 16 0 12 · gap 8 · radius 99rem · 14 px / 500</td></tr>
+    <tr><td>Icon</td><td>16 px, stroke 1.3, <code>#1A5EDB</code></td></tr>
+    <tr><td>Motion</td><td>Icon spins in once (−60° → 0°, scale .5 → 1, spring 300/17, 120 ms delay) when the pill first shows; on hover it tilts 14° and scales 1.08.</td></tr>
+    <tr><td>Retired</td><td><code>pill--glass</code> and <code>pill--soft</code> were removed in Dec 2026. Don't bring them back.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="buttons">
+  <p class="ds-crumb">Components</p>
+  <h1>Buttons</h1>
+  <p class="ds-lead">Fully round, 56 px tall. Hover fills the button from the left: lime on dark and outline buttons, ink on the lime primary. Hover them below.</p>
+  <div class="ds-card ds-card--hero"><div class="ds-row">
+    <a class="btn btn--primary dsx-btn" href="#buttons"><span>Join the scheme</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn btn--outline dsx-btn" href="#buttons">Take the self-assessment</a>
+    <a class="btn btn--light dsx-btn" href="#buttons">Light</a>
+  </div></div>
+  <div class="ds-card"><div class="ds-row">
+    <a class="btn btn--dark dsx-btn" href="#buttons">Dark</a>
+    <a class="btn btn--dark btn--sm dsx-btn" href="#buttons">Dark small</a>
+    <a class="btn btn--outline-ink dsx-btn" href="#buttons">Outline ink</a>
+  </div></div>
+  <table class="ds-table">
+    <tr><th>Variant</th><th>Use</th><th>Hover fill</th></tr>
+    <tr><td><code>btn--primary</code></td><td>The one main action per view (Join). Lime, ink text.</td><td>Ink, text turns white</td></tr>
+    <tr><td><code>btn--outline</code></td><td>Second action on blue.</td><td>Lime</td></tr>
+    <tr><td><code>btn--dark</code></td><td>Main action on light sections.</td><td>Lime</td></tr>
+    <tr><td><code>btn--light</code></td><td>Action on dark cards.</td><td>Lime</td></tr>
+    <tr><td><code>btn--outline-ink</code></td><td>Second action on light.</td><td>Lime</td></tr>
+    <tr><td><code>btn--sm</code></td><td>48 px tall, in the header and dense places.</td><td>—</td></tr>
+  </table>
+  <div class="ds-note"><b>Motion:</b> <code>buttonFill()</code> in app.js, <code>SPRING.quick</code>. The fill grows from the left edge as a rounded block; the label sits above it. Give the link <code>data-btn="primary|outline|dark|light"</code>. One primary button per view.</div>
+</section>
+
+<section class="ds-page" id="links">
+  <p class="ds-crumb">Components</p>
+  <h1>Text links</h1>
+  <p class="ds-lead">Nav and footer links roll: the label slides up and a copy slides in from below. Inline links are <code>--link</code> blue with an arrow that nudges right.</p>
+  <div class="ds-card ds-card--hero"><div class="ds-row" style="gap:2rem">
+    <a class="dsx-roll ui" href="#links"><span>About</span><span aria-hidden="true">About</span></a>
+    <a class="dsx-roll ui" href="#links"><span>Why join</span><span aria-hidden="true">Why join</span></a>
+    <a class="dsx-roll ui" href="#links"><span>Scheme</span><span aria-hidden="true">Scheme</span></a>
+  </div></div>
+  <div class="ds-card"><a class="about__cta" style="margin-top:0" href="#links"><span>More about the scheme</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <table class="ds-table">
+    <tr><th>Type</th><th>Spec</th></tr>
+    <tr><td>Roll</td><td><code>rollLabel()</code>, <code>SPRING.slow</code>; label moves −140%, copy comes from +140% under a clip mask.</td></tr>
+    <tr><td>Inline</td><td>500 weight, <code>--link</code>, gap 8, arrow 16 px; hover underlines (offset .3em) and moves the arrow 4 px right in <code>--dur-fast</code>.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="shead">
+  <p class="ds-crumb">Components</p>
+  <h1>Section header</h1>
+  <p class="ds-lead">Every section starts the same way: a dashed rule, the pill, an H2 and an optional lead. Desktop: pill in the first of three columns, title across the other two. Centred variant for About and How to join. Below 768 px all headers centre.</p>
+  <div class="ds-card">
+    <div class="shead dashes-x" style="padding-bottom:0"><div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6L8 2Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span>Why join</span></span></div><div class="shead__title"><p class="h2" style="font-size:2.25rem;line-height:2.5rem">Recognition that follows real action.</p><p class="body-m muted">Lead text sits 24 px under the title, up to 48rem wide.</p></div></div>
+  </div>
+  <table class="ds-table">
+    <tr><th>Part</th><th>Spec</th></tr>
+    <tr><td>Markup</td><td><code>&lt;div class="shead dashes-x" data-heading&gt;</code> → pill → <code>.shead__title</code> with <code>h2.h2[data-mask]</code> and optional <code>p.body-m.muted</code></td></tr>
+    <tr><td>Spacing</td><td>2rem above the pill, 3rem to the content. Centred variant: pill → 1.5rem → title → 1.5rem → text.</td></tr>
+    <tr><td>Motion</td><td>Title lines rise from masks (Mask lines, see Entrance). Pill icon spins in. Lead fades.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="header">
+  <p class="ds-crumb">Components</p>
+  <h1>Header and nav</h1>
+  <p class="ds-lead">Logo left, five sections in the middle, language switch, log-in and Join on the right. Two copies: the header inside the hero, and a compact bar that slides down when the reader scrolls up past the hero.</p>
+  <div class="ds-card ds-card--hero">
+    <header class="header" style="padding:0">
+      <div class="header__side"><span class="logo"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="5" height="8" rx="1.6" fill="#fff"/><rect x="8.5" y="7" width="5" height="14" rx="1.6" fill="#fff"/><rect x="16" y="1" width="5" height="20" rx="1.6" fill="#daff60"/></svg><span class="logo__text"><span class="logo__name">Business for Nature</span><span class="logo__by">by Ocean Park Corporation</span></span></span></div>
+      <nav class="nav" aria-label="Example"><span>About</span><span>Why join</span><span>Scheme</span><span>Members</span><span>Activities</span></nav>
+      <div class="header__side header__side--end"><div class="lang"><button type="button">繁</button><button type="button">简</button><button type="button" aria-pressed="true">EN</button></div></div>
+    </header>
+  </div>
+  <table class="ds-table">
+    <tr><th>Part</th><th>Spec</th></tr>
+    <tr><td>Header</td><td>Padding 20 px 0, gap 32; nav 16 px, gap 32 (20 at ≤1024). White text on blue.</td></tr>
+    <tr><td>Language switch</td><td>Pill track at 12% white, 32 px buttons; active = white with ink text. Choice is remembered and set before first paint.</td></tr>
+    <tr><td>Scroll bar</td><td>Clone of the header, background <code>--blue-900</code>, 8 px vertical padding. Shows on scroll up past the hero, hides on scroll down (6 px dead zone). <code>SPRING.calm</code>.</td></tr>
+    <tr><td>Logo hover</td><td>The three bars hop 2.5 px one after another (70 ms apart).</td></tr>
+    <tr><td>≤ 768</td><td>Nav, log-in and language hide; a round menu button opens a full-screen sheet.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="mega">
+  <p class="ds-crumb">Components</p>
+  <h1>Mega menu</h1>
+  <p class="ds-lead">Desktop only (above 1024 px, real hover). Hovering a nav item drops a full-width navy panel that previews the section's pages. Sub-pages are a preview in the demo and do not open.</p>
+  <div class="ds-demo" data-replay="panel"><div class="ds-demo__head"><b>Panel open</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Replay</button></div>
+    <div class="ds-panel" style="display:grid;grid-template-columns:1fr 1px 1.4fr;gap:2rem;padding:2rem;border-radius:var(--r-panel);background:linear-gradient(180deg, rgb(4 28 72 / .96), rgb(6 38 96 / .92));color:#fff">
+      <div style="text-align:right"><p style="font-size:2.5rem;font-weight:500;letter-spacing:-.03em">Scheme</p><p class="body-s on-dark-soft" style="padding-top:.75rem">Three tiers and one clear path upward.</p></div>
+      <span style="background:rgb(255 255 255 / .2)"></span>
+      <ul style="display:grid;gap:.75rem"><li><span class="body-s" style="color:var(--lime)">01</span>&nbsp; The three tiers</li><li><span class="body-s on-dark-muted">02</span>&nbsp; Assessment criteria</li><li><span class="body-s on-dark-muted">03</span>&nbsp; How to apply</li></ul>
+    </div>
+  </div>
+  <table class="ds-table">
+    <tr><th>Part</th><th>Spec</th></tr>
+    <tr><td>Layout</td><td>Title (60 px) + lead · 1 px rule · four pages (number, title, line) · 15rem photo. Columns 1fr / 1px / 1.35fr / .95fr, gap 56.</td></tr>
+    <tr><td>Open</td><td>clip-path wipe from the top, .6 s <code>--ease-in-out</code>. Title rises from its mask (.7 s), rule draws down, items stagger 60 ms, photo scales 1.12 → 1 over 1.4 s.</td></tr>
+    <tr><td>Switch</td><td>Moving to another nav item crossfades the content (.22 s out) and replays the entrance. Active item: lime dot under it; others dim to 55%.</td></tr>
+    <tr><td>Item hover</td><td>Text moves 8 px right, number turns lime, lime line draws under it, a lime arrow pops in (<code>--ease-pop</code>). Click shows "Opens in the full site".</td></tr>
+    <tr><td>Close</td><td>160 ms after the pointer leaves header and panel, on Esc, on focus leaving, and when the scroll bar hides.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="cards">
+  <p class="ds-crumb">Components</p>
+  <h1>Cards</h1>
+  <p class="ds-lead">White on the page tint, 24 px corners, 32 px padding, no shadow at rest. On desktop, cards lift 3 px on hover (<code>SPRING.calm</code>) and their inner art reacts.</p>
+  <div class="ds-grid ds-grid--3">
+    <div class="ds-card dsx-lift"><p class="title-m">Bento card</p><p class="body-m muted" style="padding-top:.75rem">Title M, then body M muted, 12 px apart. Content pinned top and bottom.</p></div>
+    <div class="ds-card dsx-lift" style="background:var(--g-blue-card);color:#fff"><p class="title-m">Blue card</p><p class="body-m on-dark-soft" style="padding-top:.75rem">For the one figure that matters in a group.</p></div>
+    <div class="ds-card dsx-lift" style="padding:.75rem .75rem 1.5rem"><div style="height:7rem;border-radius:var(--r-panel);background:var(--g-tile-2)"></div><p class="title-m" style="padding:1rem .75rem 0">Event card</p><p class="body-s muted" style="padding:.25rem .75rem 0">12 px frame around a 16 px-corner image.</p></div>
+  </div>
+  <table class="ds-table">
+    <tr><th>Card</th><th>Where</th><th>Spec</th></tr>
+    <tr><td>Bento</td><td>Why join</td><td>3 × 3 grid, rows 217 / 340 / 146 px, gap 20.</td></tr>
+    <tr><td>Tier</td><td>Scheme</td><td>Art tile 308 px tall on the tier gradient with a Bebas stamp "TIER n"; body with name, score, list.</td></tr>
+    <tr><td>Story</td><td>Member stories</td><td>Inner soft panel 237 px tall with mini bars.</td></tr>
+    <tr><td>Event</td><td>Activities</td><td>12 px frame, 192 px image, date tile top-left.</td></tr>
+    <tr><td>Rails</td><td>Tiers, stories, events</td><td>Three columns on desktop; sideways scroll with a progress bar at ≤ 768.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="forms">
+  <p class="ds-crumb">Components</p>
+  <h1>Forms and inputs</h1>
+  <p class="ds-lead">Round field with the button inside it. The border turns brand blue on focus. The demo has no backend: forms only show a thank-you.</p>
+  <div class="ds-card"><div class="nl" style="padding:0;background:none"><form style="display:flex;align-items:center;gap:.5rem;width:27.5rem;max-width:100%;height:4rem;padding:0 .4375rem 0 1.4375rem;border-radius:99rem;border:1px solid var(--line)" onsubmit="return false"><label style="flex:1;display:flex"><input type="email" placeholder="Your work email" aria-label="Email" style="flex:1;min-width:0;outline:none"></label><button class="btn btn--dark btn--sm dsx-btn" type="submit">Subscribe</button></form></div></div>
+  <table class="ds-table">
+    <tr><th>Part</th><th>Spec</th></tr>
+    <tr><td>Field</td><td>64 px tall, radius 99rem, 1 px <code>--line</code>; focus: <code>--brand</code> border and a 1 px blue rule that draws under the text.</td></tr>
+    <tr><td>Options (survey)</td><td>48 px rows, <code>--r-control</code>, hover: brand border on <code>--blue-50</code>.</td></tr>
+    <tr><td>Errors</td><td><code>--red</code> text under the field, 14 px. Never only colour: say what is wrong.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="floating">
+  <p class="ds-crumb">Components</p>
+  <h1>Floating elements</h1>
+  <p class="ds-lead">Two things float above the page: the WhatsApp button (bottom right) and the TNFD survey (bottom left).</p>
+  <table class="ds-table">
+    <tr><th>Element</th><th>Spec</th></tr>
+    <tr><td>WhatsApp</td><td>56 px ink pill, 24 px icon, lime status dot. Fixed 24 px from the corner, z-index 90. Icon only (56 px circle) at 560 px and below.</td></tr>
+    <tr><td>TNFD survey</td><td>23rem white card, <code>--r-card</code>. Slides up once the reader is 40% down (or after 25 s), once per session (<code>sessionStorage "bfn-survey"</code>). Close button, three options, thank-you state.</td></tr>
+  </table>
+  <div class="ds-dont"><b>Don't</b>Add more floating things (chat widgets, cookie bars stacked on top). If one is needed, it replaces the survey.</div>
+</section>
+
+<section class="ds-page" id="footer">
+  <p class="ds-crumb">Components</p>
+  <h1>Footer</h1>
+  <p class="ds-lead">The page lifts away like a card (40 px bottom corners) to reveal the footer underneath, which ends in a giant "Business for Nature" wordmark that rises letter by letter.</p>
+  <div class="ds-card" style="background:var(--g-footer);color:#fff;min-height:12rem;display:flex;align-items:flex-end;overflow:hidden"><p style="font-size:5rem;line-height:.8;letter-spacing:-.055em;font-weight:500;color:var(--blue-200);white-space:nowrap">Business for Nature</p></div>
+  <table class="ds-table">
+    <tr><th>Part</th><th>Spec</th></tr>
+    <tr><td>Grid</td><td>Intro 670 px + three link columns of 210, gap 20; legal row under a white dashed rule.</td></tr>
+    <tr><td>Wordmark</td><td>19rem, 500, −0.055em, <code>--blue-200</code>, faded with <code>--g-wordmark-fade</code>. Letters rise in turn as the footer scrolls in.</td></tr>
+  </table>
+</section>
+
+<!-- ======================= MOTION ======================= -->
+<section class="ds-page" id="motion">
+  <p class="ds-crumb">Motion</p>
+  <h1>Motion principles</h1>
+  <p class="ds-lead">Motion explains what changed and where to look. It is calm, physical and plays once.</p>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-card"><p class="title-m">Springs, not timers</p><p class="body-m muted" style="padding-top:.5rem">JS motion uses one of three springs so everything shares a feel. CSS uses the three easing tokens.</p></div>
+    <div class="ds-card"><p class="title-m">Arrive once</p><p class="body-m muted" style="padding-top:.5rem">Entrances play the first time something scrolls into view, then stay put. No replay on scroll back.</p></div>
+    <div class="ds-card"><p class="title-m">Small distances</p><p class="body-m muted" style="padding-top:.5rem">Blocks rise 48 px, small items 12–20 px, hover lifts 3 px. Nothing flies across the screen.</p></div>
+    <div class="ds-card"><p class="title-m">Stagger tells order</p><p class="body-m muted" style="padding-top:.5rem">Lines 90 ms apart, list items 60 ms, growth stages 200 ms. Order follows reading order.</p></div>
+    <div class="ds-card"><p class="title-m">Hover only where it can</p><p class="body-m muted" style="padding-top:.5rem">Hover effects run only above 1024 px with a real pointer (<code>FINE_HOVER</code>). Touch gets the resting design.</p></div>
+    <div class="ds-card"><p class="title-m">One engine</p><p class="body-m muted" style="padding-top:.5rem">One requestAnimationFrame ticker drives every frame; off-screen effects stop. Lenis smooths the wheel.</p></div>
+  </div>
+</section>
+
+<section class="ds-page" id="easing">
+  <p class="ds-crumb">Motion</p>
+  <h1>Easing and duration</h1>
+  <p class="ds-lead">Three curves and three durations, as tokens in <code>:root</code>. Use these for every CSS transition.</p>
+  <div class="ds-grid ds-grid--3">
+    <div class="ds-card"><p class="title-m">--ease-out</p><p class="body-s muted">cubic-bezier(.2, .8, .2, 1) · default: arrivals, hovers</p><svg class="ds-curve" viewBox="0 0 280 120" data-ease-curve=".2,.8,.2,1"></svg></div>
+    <div class="ds-card"><p class="title-m">--ease-in-out</p><p class="body-s muted">cubic-bezier(.7, 0, .2, 1) · panels opening and closing</p><svg class="ds-curve" viewBox="0 0 280 120" data-ease-curve=".7,0,.2,1"></svg></div>
+    <div class="ds-card"><p class="title-m">--ease-pop</p><p class="body-s muted">cubic-bezier(.3, 1.4, .5, 1) · small marks popping in</p><svg class="ds-curve" viewBox="0 0 280 120" data-ease-curve=".3,1.4,.5,1"></svg></div>
+  </div>
+  <div class="ds-demo"><div class="ds-demo__head"><b>Compare the curves (600 ms)</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Play</button></div>
+    <div class="ds-track" data-ease=".2,.8,.2,1"><i></i><span>ease-out</span></div>
+    <div class="ds-track" data-ease=".7,0,.2,1"><i></i><span>ease-in-out</span></div>
+    <div class="ds-track" data-ease=".3,1.4,.5,1"><i></i><span>ease-pop</span></div>
+  </div>
+  <table class="ds-table">
+    <tr><th>Duration</th><th>Value</th><th>Use</th></tr>
+    <tr><td><code>--dur-fast</code></td><td>.3 s</td><td>Colour, opacity, arrows, small hovers.</td></tr>
+    <tr><td><code>--dur-base</code></td><td>.6 s</td><td>Panels, entrances, the About stagger.</td></tr>
+    <tr><td><code>--dur-slow</code></td><td>1.4 s</td><td>Photo push-ins, dashboard flatten, tier art growth.</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="springs">
+  <p class="ds-crumb">Motion</p>
+  <h1>Springs</h1>
+  <p class="ds-lead">JS motion uses <code>new Spring(value, SPRING.x)</code> from app.js (react-spring's integrator, mass 1). The curves below are simulated with the same numbers.</p>
+  <div class="ds-grid ds-grid--3">
+    <div class="ds-card"><p class="title-m">calm</p><p class="body-s muted">tension 170 · friction 26 · default UI</p><svg class="ds-curve" viewBox="0 0 280 120" data-spring-curve="calm"></svg><p class="body-s muted"></p></div>
+    <div class="ds-card"><p class="title-m">slow</p><p class="body-s muted">tension 90 · friction 19 · reveals, mask lines, rolls</p><svg class="ds-curve" viewBox="0 0 280 120" data-spring-curve="slow"></svg><p class="body-s muted"></p></div>
+    <div class="ds-card"><p class="title-m">quick</p><p class="body-s muted">tension 260 · friction 30 · button fill, nudges</p><svg class="ds-curve" viewBox="0 0 280 120" data-spring-curve="quick"></svg><p class="body-s muted"></p></div>
+  </div>
+  <div class="ds-demo"><div class="ds-demo__head"><b>Compare the springs</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Play</button></div>
+    <div class="ds-track" data-spring="calm"><i></i><span>calm</span></div>
+    <div class="ds-track" data-spring="slow"><i></i><span>slow</span></div>
+    <div class="ds-track" data-spring="quick"><i></i><span>quick</span></div>
+  </div>
+  <h2>Special springs</h2>
+  <table class="ds-table">
+    <tr><th>Where</th><th>Config</th><th>Why</th></tr>
+    <tr><td>Pill icon</td><td>300 / 17</td><td>A little overshoot so the icon "settles".</td></tr>
+    <tr><td>Logo bars hop</td><td>520 / 26 up, 320 / 16 back</td><td>Snappy hop, soft landing.</td></tr>
+    <tr><td>Directory cube lid</td><td>120 / 18</td><td>Heavy lid.</td></tr>
+    <tr><td>Newsletter envelope</td><td>110 / 20</td><td>Follows the pointer softly in 3D.</td></tr>
+    <tr><td>Duration springs</td><td>1400 ms <code>easeInOutCubic</code></td><td>Dashboard flatten, tier art growth (timed, not physical).</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="entrance">
+  <p class="ds-crumb">Motion</p>
+  <h1>Entrance</h1>
+  <p class="ds-lead">How things arrive when they scroll into view. Each plays once. Press Replay to see each one.</p>
+  <div class="ds-demo" data-replay="mask"><div class="ds-demo__head"><b>Mask lines · headings</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Replay</button></div>
+    <p class="ds-mask-demo">Recognition that follows real action, not a logo on a poster.</p>
+    <p class="body-s muted" style="padding-top:1rem"><code>maskLines()</code> · words rise from 140% under a clip mask · <code>SPRING.slow</code> · 60 ms delay + 90 ms per line · Chinese is split into 1–2 character runs so lines still wrap.</p>
+  </div>
+  <div class="ds-demo" data-replay="reveal"><div class="ds-demo__head"><b>Reveal · blocks</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Replay</button></div>
+    <div class="ds-stage"><div class="ds-box"></div><div class="ds-box"></div><div class="ds-box"></div></div>
+    <p class="body-s muted" style="padding-top:1rem"><code>data-reveal="block"</code> · rise 48 px + fade · <code>SPRING.slow</code> · <code>data-delay</code> in ms for order. <code>data-reveal="heading"</code> only fades (<code>SPRING.calm</code>).</p>
+  </div>
+  <div class="ds-demo" data-replay="count"><div class="ds-demo__head"><b>Count up · figures</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Replay</button></div>
+    <p class="fig-l" data-count-demo="128">128</p>
+    <p class="body-s muted" style="padding-top:1rem"><code>data-count</code> · digits roll like an odometer from 55% of the value · 1100 ms easeOutCubic · the width never changes.</p>
+  </div>
+  <div class="ds-demo" data-replay="stagger"><div class="ds-demo__head"><b>Stagger · About growth row</b><button class="ds-play" type="button" data-play><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Replay</button></div>
+    <div class="ds-stage"><div class="ds-box" style="height:2.5rem"></div><div class="ds-box" style="height:3.5rem"></div><div class="ds-box" style="height:4.5rem"></div><div class="ds-box" style="height:5.5rem"></div></div>
+    <p class="body-s muted" style="padding-top:1rem">CSS: rise 20 px + fade, .6 s ease-in-out, .6 s after the section starts and .2 s apart; each picture then grows from the ground up.</p>
+  </div>
+  <h2>Order on the hero</h2>
+  <table class="ds-table">
+    <tr><th>Part</th><th>From</th><th>Delay</th><th>Spring</th></tr>
+    <tr><td>Pill</td><td>opacity 0, y 12</td><td>0</td><td>calm</td></tr>
+    <tr><td>Title</td><td>mask lines</td><td>60 + 90/line</td><td>slow</td></tr>
+    <tr><td>Lead</td><td>opacity 0</td><td>420 ms</td><td>calm</td></tr>
+    <tr><td>Buttons</td><td>opacity 0, y 12</td><td>520 ms</td><td>calm</td></tr>
+    <tr><td>Dashboard</td><td>opacity 0, y 40, scale .98</td><td>600 ms</td><td>slow</td></tr>
+    <tr><td>Banner bars</td><td>opacity 0, y 8</td><td>640 ms</td><td>calm</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="hover">
+  <p class="ds-crumb">Motion</p>
+  <h1>Hover and focus</h1>
+  <p class="ds-lead">Hover answers "this is interactive". Focus shows the same thing for the keyboard. Try them here (CSS versions of the site's springs).</p>
+  <div class="ds-card"><div class="ds-row" style="gap:2rem">
+    <a class="btn btn--dark dsx-btn" href="#hover">Button fill</a>
+    <a class="dsx-roll ui" href="#hover" style="color:var(--ink)"><span>Link roll</span><span aria-hidden="true">Link roll</span></a>
+    <span class="pill pill--light dsx-pill" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6L8 2Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span>Pill icon</span></span>
+    <div class="ds-box dsx-lift" title="Card lift"></div>
+  </div></div>
+  <table class="ds-table">
+    <tr><th>Effect</th><th>Spec</th><th>Function</th></tr>
+    <tr><td>Button fill</td><td>Fill grows from the left, <code>SPRING.quick</code></td><td><code>buttonFill</code></td></tr>
+    <tr><td>Link roll</td><td>Label out −140%, copy in from +140%, <code>SPRING.slow</code></td><td><code>rollLabel</code></td></tr>
+    <tr><td>Card lift</td><td>−3 px, <code>SPRING.calm</code>; inner items nudge 30 ms apart (<code>SPRING.quick</code>)</td><td><code>cardHover</code>, <code>hoverNudge</code></td></tr>
+    <tr><td>Pill icon</td><td>Tilt 14°, scale 1.08</td><td><code>pillIcon</code></td></tr>
+    <tr><td>Tier and growth art</td><td>A ripple runs through the dots (once per 1.1 s)</td><td><code>tierArt</code>, <code>aboutGrowth</code></td></tr>
+    <tr><td>Nav</td><td>Other items dim to 55%, lime dot under the active one</td><td><code>megaMenu</code></td></tr>
+    <tr><td>Cursor dots</td><td>A short blue dot trail follows the pointer over light sections</td><td><code>cursorDots</code></td></tr>
+    <tr><td>Focus</td><td>2 px lime outline, 2 px offset on blue; 2 px brand outline on light</td><td>CSS <code>:focus-visible</code></td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="scroll">
+  <p class="ds-crumb">Motion</p>
+  <h1>Scroll</h1>
+  <p class="ds-lead">Scroll-linked effects follow the scroll position directly (scrubbed), so they reverse when the reader scrolls back.</p>
+  <table class="ds-table">
+    <tr><th>Effect</th><th>Spec</th><th>Function</th></tr>
+    <tr><td>Hero parallax</td><td>Layers move at <code>data-parallax</code> × scroll (dots .35), eased to a cap</td><td><code>heroParallax</code></td></tr>
+    <tr><td>Dashboard tilt</td><td>Rests tilted back 20° (14° ≤ 768, 7° ≤ 560) at scale .9; flattens as it scrolls up the screen</td><td><code>dashboardTilt</code></td></tr>
+    <tr><td>Open up</td><td>Dark framed blocks (How to join, Directory) flatten from the same tilt over 70% of the screen height</td><td><code>openUp</code></td></tr>
+    <tr><td>Steps track</td><td>"The front" (screen centre) draws the connector, turns tiles lime and glides the glass plate, damped 12/s</td><td><code>stepsTrack</code></td></tr>
+    <tr><td>Scroll bar</td><td>Header bar slides in on scroll up, out on scroll down</td><td><code>headerScrollBar</code></td></tr>
+    <tr><td>Footer reveal</td><td>Page lifts off the footer; wordmark letters rise in turn</td><td><code>footerReveal</code></td></tr>
+    <tr><td>Rails</td><td>Progress bar follows sideways scroll on tablet and phone</td><td><code>cardRail</code></td></tr>
+  </table>
+  <div class="ds-dont"><b>Don't</b>Hijack scroll speed, snap sections, or pin content for long scroll distances.</div>
+</section>
+
+<section class="ds-page" id="signature">
+  <p class="ds-crumb">Motion</p>
+  <h1>Signature moments</h1>
+  <p class="ds-lead">A few bigger moments that make the site recognisable. Keep them; don't add more.</p>
+  <table class="ds-table">
+    <tr><th>Moment</th><th>What happens</th><th>Function</th></tr>
+    <tr><td>Preloader</td><td>Once per session. The three bars rise one after another, the tallest lands lime, the member count rolls to 128, then the mark flies into the header logo as the cover dissolves. Skippable.</td><td><code>runPreloader</code></td></tr>
+    <tr><td>Hero roller banner</td><td>5 photos, 5 s each, 1.6 s crossfade and slow push-in. Bars show time left. Pauses on hover, off screen and in a hidden tab; swipe on touch.</td><td><code>rollerBanner</code></td></tr>
+    <tr><td>Hero dot ring</td><td>A ring of dots round the headline, strongest in the middle and fading to nothing at the edges. Wobbly pulse rings, a lens under the cursor (nearest dots go lime), a ripple on click, and a wave on every new slide.</td><td><code>heroHalftone</code></td></tr>
+    <tr><td>Dashboard chart</td><td>Line wipes in, area fades, guide, point and tooltip pop; the year switch redraws it.</td><td><code>dashboardChart</code></td></tr>
+    <tr><td>Tier art</td><td>Each picture grows out of the dot grid in its own order (hands then seedling; handshake then leaf; tower then light).</td><td><code>tierArt</code></td></tr>
+    <tr><td>Growth row</td><td>Seed to tree, stage by stage, each growing from the ground up.</td><td><code>aboutGrowth</code></td></tr>
+    <tr><td>Silk ribbons</td><td>Blue strands drift on the dark blocks.</td><td><code>lineFlow</code></td></tr>
+    <tr><td>Newsletter envelope</td><td>3D envelope turns towards the pointer.</td><td><code>newsletterEnvelope</code></td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="reduced">
+  <p class="ds-crumb">Motion</p>
+  <h1>Reduced motion</h1>
+  <p class="ds-lead">When the system asks for reduced motion, the page shows its finished state with no movement. The HTML is the design at rest, so nothing is missing.</p>
+  <ul class="ds-list">
+    <li>app.js checks <code>prefers-reduced-motion</code> once (<code>REDUCED</code>) and skips every entrance, hover and scroll effect.</li>
+    <li>Motion start states live under <code>.js-motion</code>, which is only added when motion is on. Without it, everything is visible.</li>
+    <li>Pictures (tier art, growth row, chart) are drawn in their final state.</li>
+    <li>The banner still changes photo, but with no push-in.</li>
+    <li>New effects must follow the same pattern: start state under <code>.js-motion</code>, and a <code>REDUCED</code> branch in JS.</li>
+  </ul>
+</section>
+
+<!-- ======================= CONTENT ======================= -->
+<section class="ds-page" id="languages">
+  <p class="ds-crumb">Content</p>
+  <h1>Languages</h1>
+  <p class="ds-lead">English, Traditional Chinese (zh-Hant) and Simplified Chinese (zh-Hans), switchable at any time and remembered.</p>
+  <table class="ds-table">
+    <tr><th>How</th><th>Spec</th></tr>
+    <tr><td>Static text</td><td>English in the HTML with <code>data-i18n="key"</code>; <code>js/i18n.js</code> holds <code>"key": ["繁", "简"]</code>.</td></tr>
+    <tr><td>Text built in JS</td><td>Hold all three: <code>["English", "繁", "简"]</code> and pick by <code>window.BFN_LANG</code>.</td></tr>
+    <tr><td>URL</td><td><code>?lang=en</code>, <code>?lang=zh-Hant</code>, <code>?lang=zh-Hans</code></td></tr>
+    <tr><td>Fonts</td><td>Poppins first, then Noto Sans TC or SC by language, so numbers and Latin words stay in Poppins.</td></tr>
+  </table>
+  <h2>Terms</h2>
+  <table class="ds-table">
+    <tr><th>English</th><th>繁體</th><th>简体</th></tr>
+    <tr><td>Business for Nature</td><td>與自然同行企業計劃</td><td>与自然同行企业计划</td></tr>
+    <tr><td>Supporter / Partner / Champion</td><td>支持者 / 夥伴 / 領航者</td><td>支持者 / 伙伴 / 领航者</td></tr>
+    <tr><td>Self-assessment</td><td>自我評估</td><td>自我评估</td></tr>
+    <tr><td>Ocean Park Corporation</td><td>海洋公園公司</td><td>海洋公园公司</td></tr>
+    <tr><td>Ocean Park Conservation Foundation</td><td>海洋公園保育基金</td><td>海洋公园保育基金</td></tr>
+  </table>
+</section>
+
+<section class="ds-page" id="writing">
+  <p class="ds-crumb">Content</p>
+  <h1>Writing</h1>
+  <p class="ds-lead">Plain, warm and specific. Write to a busy sustainability manager at a Hong Kong company.</p>
+  <div class="ds-grid ds-grid--2">
+    <div class="ds-do"><b>Do</b><ul class="ds-list"><li>Short sentences, real numbers ("about four weeks", "12 questions").</li><li>Sentence case for titles and buttons.</li><li>Verbs on buttons: "Join the scheme", "Take the self-assessment".</li><li>Name Ocean Park as the one running the scheme.</li></ul></div>
+    <div class="ds-dont"><b>Don't</b><ul class="ds-list"><li>Buzzwords ("synergy", "leverage", "world-class").</li><li>ALL CAPS, except the Bebas tier stamps.</li><li>Promises the scheme can't keep ("guaranteed ESG rating").</li><li>Sample figures presented as real in production.</li></ul></div>
+  </div>
+</section>
+
+<section class="ds-page" id="a11y">
+  <p class="ds-crumb">Content</p>
+  <h1>Accessibility</h1>
+  <p class="ds-lead">Target WCAG 2.1 AA.</p>
+  <ul class="ds-list">
+    <li>Text contrast at least 4.5:1. Ink on white, white on <code>--blue-600</code> and darker pass. Lime is never text on light.</li>
+    <li>Everything works with the keyboard; focus is always visible (<code>:focus-visible</code>).</li>
+    <li>Decorative SVG and canvas have <code>aria-hidden="true"</code>; photos have real alt text.</li>
+    <li>The hidden scroll bar is <code>inert</code> so it can't be tabbed into.</li>
+    <li>The mega menu opens on keyboard focus and closes on Esc.</li>
+    <li>Reduced motion is respected everywhere (see Motion → Reduced motion).</li>
+    <li><code>lang</code> on <code>&lt;html&gt;</code> follows the chosen language.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+<script src="art-data.js"></script>
+<script src="ds.js"></script>
+</body>
+</html>

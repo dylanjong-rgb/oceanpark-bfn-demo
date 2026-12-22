@@ -1154,6 +1154,101 @@ const tierArt = (svg) => {
 };
 
 // ---------------------------------------------------------------------------
+// About — growth row: four dot-matrix pictures on the tier grid, seed to tree
+// (self-assessment, then the three tiers). When the section comes into view the
+// stages rise one after another, each picture grows from the ground up, then
+// the title, text and link follow (CSS, --d). A fine pointer over a stage
+// sends a ripple up through its dots.
+// ---------------------------------------------------------------------------
+const GROW_ART = {
+  seed: [
+    ".............",
+    ".....###.....",
+    "....#####....",
+    ".....###.....",
+    ".###########.",
+  ],
+  sprout: [
+    "..##.....##..",
+    ".####...####.",
+    "..####.####..",
+    "....##.##....",
+    "......#......",
+    "......#......",
+    "......#......",
+    ".###########.",
+  ],
+  sapling: [
+    "......#......",
+    ".....###.....",
+    "....#####....",
+    ".....###.....",
+    ".##...#...##.",
+    "####..#..####",
+    ".####.#.####.",
+    "...#######...",
+    "......#......",
+    "......#......",
+    "......#......",
+    ".###########.",
+  ],
+  tree: [
+    "....#####....",
+    "..#########..",
+    ".###########.",
+    "#############",
+    "#############",
+    "#############",
+    ".###########.",
+    "..#########..",
+    "....#####....",
+    "....##.##....",
+    "......#......",
+    "......#......",
+    "......#......",
+    "......#......",
+    ".....###.....",
+    ".###########.",
+  ],
+};
+const aboutGrowth = () => {
+  const root = $("[data-about]");
+  if (!root) return;
+  const PITCH = 14, ORIGIN = 7, DOT_R = 1.1, PIXEL_R = 5, GROW = 0.45;
+  const fine = matchMedia(FINE_HOVER).matches;
+  const stages = $$("[data-growth]", root).map((svg, n) => {
+    const map = GROW_ART[svg.dataset.growth], cols = map[0].length, rows = map.length;
+    svg.setAttribute("viewBox", `0 0 ${cols * PITCH} ${rows * PITCH}`);
+    svg.style.setProperty("--rows", rows);
+    const cells = [];
+    map.forEach((row, r) => [...row].forEach((ch, c) => {
+      const el = svgEl("circle", { cx: ORIGIN + c * PITCH, cy: ORIGIN + r * PITCH, r: DOT_R, class: ch === "#" ? "grow__px" : "grow__dot" });
+      svg.appendChild(el);
+      if (ch === "#") cells.push({ el, r, start: ((rows - 1 - r) / Math.max(1, rows - 1)) * (1 - GROW) * 0.9 + hash(c + r * 7 + n) * (1 - GROW) * 0.1 });
+    }));
+    const a = new Spring(REDUCED ? 1 : 0, { duration: 900 + rows * 30, easing: easings.easeInOutCubic });
+    const w = new Spring(1, { tension: 60, friction: 20 });
+    const render = () => {
+      const av = a.get(), wv = w.get();
+      cells.forEach(({ el, r, start }) => {
+        const g = smooth(clamp01((av - start) / GROW));
+        let rad = DOT_R + (PIXEL_R - DOT_R) * g;
+        if (wv < 1) rad *= 1 + 0.32 * Math.exp(-(((rows - 1 - r) - wv * (rows + 4)) ** 2) / 3) * (1 - wv * 0.6);
+        el.setAttribute("r", rad.toFixed(2));
+        el.style.opacity = (0.25 + 0.75 * g).toFixed(3);
+      });
+    };
+    a.onChange(render); w.onChange(render); render();
+    if (fine) svg.closest("li").addEventListener("mouseenter", () => { if (a.get() > 0.99) w.start(1, { from: 0 }); });
+    return a;
+  });
+  playOnce(root, () => {
+    root.classList.add("is-in");
+    stages.forEach((a, n) => a.start(1, { delay: 750 + n * 200 }));
+  });
+};
+
+// ---------------------------------------------------------------------------
 // Steps timeline — "the front" (viewport centre over the track, damped 12/s)
 // draws the connector, crossfades tiles to lime, and glides the glass plate.
 // Connector and markers are placed from the real tile centres.
@@ -1598,6 +1693,7 @@ $$("[data-newsletter]").forEach(newsletterForm);
 $$("[data-card]").forEach(cardHover);
 $$("[data-flow]").forEach(lineFlow);
 $$("[data-art]").forEach(tierArt);
+aboutGrowth();
 tnfdSurvey();
 rollerBanner();
 if (REDUCED) {
