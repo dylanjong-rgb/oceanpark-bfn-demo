@@ -1,0 +1,6 @@
+tender/
+refs/
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+*.log

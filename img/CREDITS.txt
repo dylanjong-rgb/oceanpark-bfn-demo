@@ -1,0 +1,9 @@
+Demo images. Replace with Ocean Park's own photo library for production (RFQ: up to 50 stock photos supplied by Ocean Park).
+
+op-logo-50.webp     Ocean Park Hong Kong logo + 50th anniversary mark, from https://www.oceanpark.com.hk/en (client asset)
+hero-ocean-park.jpg Unsplash photo-1612276036430-e7240b151bd0  https://unsplash.com/photos/oB7XS_vqja4  (Unsplash License)
+hero-coral.jpg      Unsplash photo-1708649290066-5f617003b93f  (Unsplash License)
+hero-coast.jpg      Unsplash photo-1668566641797-59d553e7656f  (Unsplash License)
+hero-cleanup.jpg    Unsplash photo-1758599668949-5118d71838fd  (Unsplash License)
+hero-turtle.jpg     Unsplash photo-1779887184038-df7ebd258412  (Unsplash License)
+about-mangrove.jpg  Unsplash photo-1589556183130-530470785fab  (Unsplash License)

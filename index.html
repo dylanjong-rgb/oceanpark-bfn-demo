@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04193d">
+<title>Business for Nature · Ocean Park Corporation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* language before first paint: ?lang=zh-Hant | zh-Hans | en, remembered */
+try{var q=new URLSearchParams(location.search).get("lang");var l=q||localStorage.getItem("bfn-lang")||"en";if(["en","zh-Hant","zh-Hans"].indexOf(l)<0)l="en";localStorage.setItem("bfn-lang",l);document.documentElement.lang=l;}catch(e){}
+/* preloader flag before first paint; a 5 s timer lifts it if the runtime never runs */
+try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("bfn-seen")){var d=document.documentElement;d.setAttribute("data-preloader","");window.__preloaderTimer=setTimeout(function(){d.removeAttribute("data-preloader")},5000)}}catch(e){}
+</script>
+<link rel="stylesheet" href="css/bfn.css">
+</head>
+<body>
+<div class="pre-cover" aria-hidden="true"></div>
+
+<div class="cover" data-footer-cover>
+<main>
+<canvas data-cursor-dots aria-hidden="true" style="position:sticky;top:0;z-index:-1;display:block;width:100%;height:100vh;margin-bottom:-100vh;pointer-events:none"></canvas>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero px-page">
+  <div class="hero__photos" aria-hidden="true" data-banner-photos>
+    <div class="hero__mask">
+      <img class="is-on" src="img/hero-ocean-park.jpg" alt="" data-slide="0">
+      <img src="img/hero-coral.jpg" alt="" data-slide="1" loading="lazy">
+      <img src="img/hero-coast.jpg" alt="" data-slide="2" loading="lazy">
+      <img src="img/hero-cleanup.jpg" alt="" data-slide="3" loading="lazy">
+      <img src="img/hero-turtle.jpg" alt="" data-slide="4" loading="lazy">
+    </div>
+  </div>
+  <div class="hero__halftone" aria-hidden="true"><div data-parallax="0.35" style="position:absolute;inset:0"><canvas data-halftone></canvas></div></div>
+  <div class="hero__top">
+    <header class="header" data-site-header>
+      <div class="header__side">
+        <a class="logo" href="#top" data-logo>
+          <svg data-logo-mark viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="5" height="8" rx="1.6" fill="#fff"/><rect x="8.5" y="7" width="5" height="14" rx="1.6" fill="#fff"/><rect x="16" y="1" width="5" height="20" rx="1.6" fill="#daff60"/></svg>
+          <span class="logo__text"><span class="logo__name">Business for Nature</span><span class="logo__by" data-i18n="logo.by">by Ocean Park Corporation</span></span>
+        </a>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#about" data-nav data-i18n="nav.about">About</a>
+        <a href="#why" data-nav data-i18n="nav.why">Why join</a>
+        <a href="#tiers" data-nav data-i18n="nav.scheme">Scheme</a>
+        <a href="#directory" data-nav data-i18n="nav.members">Members</a>
+        <a href="#activities" data-nav data-i18n="nav.activities">Activities</a>
+      </nav>
+      <div class="header__side header__side--end">
+        <div class="lang" role="group" aria-label="Language" data-lang>
+          <button type="button" data-set-lang="zh-Hant">繁</button><button type="button" data-set-lang="zh-Hans">简</button><button type="button" data-set-lang="en">EN</button>
+        </div>
+        <a class="login" href="#" data-nav data-i18n="nav.login">Log in</a>
+        <a class="btn btn--outline" href="#join" data-btn="outline" data-i18n="cta.join">Join the scheme</a>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" data-menu-toggle><svg viewBox="0 0 20 20" fill="none"><path d="M1 6.5h18M1 13.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="hero__copy">
+      <div data-hero="pill"><span class="pill pill--glass" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5c3 2.2 4.5 4.6 4.5 7A4.5 4.5 0 0 1 3.5 8.5c0-2.4 1.5-4.8 4.5-7Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="hero.pill">A corporate recognition scheme by Ocean Park</span></span></div>
+      <h1 class="h1" data-hero="title" data-mask data-i18n="hero.title">Business that gives back to nature</h1>
+      <p class="body-l" data-hero="lead" data-i18n="hero.lead">Join Hong Kong companies acting for biodiversity. Take the free self-assessment, get recognised in one of three tiers, and take part in conservation work with Ocean Park.</p>
+      <div class="hero__actions" data-hero="actions">
+        <a class="btn btn--primary" href="#join" data-btn="primary"><span data-i18n="cta.join">Join the scheme</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--outline" href="#assess" data-btn="outline" data-i18n="cta.assess">Take the self-assessment</a>
+      </div>
+      <div class="banner" data-hero="banner" data-banner role="group" aria-roledescription="carousel" aria-label="Featured">
+        <p class="banner__cap body-s" aria-live="polite"><span class="banner__dot"></span><span data-banner-cap>Ocean Park, Hong Kong · since 1977</span></p>
+        <div class="banner__bars">
+          <button type="button" aria-label="Slide 1" aria-current="true" data-cap="b.c0" data-cap-en="Ocean Park, Hong Kong · since 1977"><i></i></button>
+          <button type="button" aria-label="Slide 2" data-cap="b.c1" data-cap-en="Coral restoration with Ocean Park's marine team"><i></i></button>
+          <button type="button" aria-label="Slide 3" data-cap="b.c2" data-cap-en="Hong Kong's coast and country parks"><i></i></button>
+          <button type="button" aria-label="Slide 4" data-cap="b.c3" data-cap-en="Member staff on a beach clean-up"><i></i></button>
+          <button type="button" aria-label="Slide 5" data-cap="b.c4" data-cap-en="Green turtles still nest in Hong Kong"><i></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- member dashboard preview (My Account) -->
+    <div data-parallax="0.15" data-parallax-max="5">
+      <div data-hero="dashboard">
+        <div class="dash" data-tilt-root>
+          <div class="dash__side">
+            <div>
+              <p class="body-s on-dark-soft" data-i18n="dash.scoreLabel">Nature self-assessment score</p>
+              <p class="dash__score"><span class="fig-l nowrap" data-count="preloader">72</span><small>/ 100</small></p>
+              <p class="dash__chip"><svg viewBox="0 0 14 14" width="14" height="14" fill="none"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" stroke="#daff60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="dash.chip">+14 points since last year</span></p>
+            </div>
+            <dl class="dash__rows body-m">
+              <div class="dashes-x"><dt data-i18n="dash.r1k">Recognition tier</dt><dd data-i18n="dash.r1v">Tier 2 · Partner</dd></div>
+              <div class="dashes-x"><dt data-i18n="dash.r2k">Membership</dt><dd data-i18n="dash.r2v">Active · to Mar 2027</dd></div>
+              <div class="dashes-x"><dt data-i18n="dash.r3k">Documents</dt><dd data-i18n="dash.r3v">4 of 5 approved</dd></div>
+            </dl>
+          </div>
+          <div class="dash__main">
+            <div class="dash__top">
+              <p class="body-s on-dark-soft" data-i18n="dash.demo">Your company dashboard · demo figures</p>
+              <div class="range" role="group" aria-label="Chart range" data-range>
+                <button type="button" aria-pressed="false">2025</button><button type="button" aria-pressed="true">2026</button><button type="button" aria-pressed="false" data-i18n="dash.all">All</button>
+              </div>
+            </div>
+            <div class="chart" data-chart>
+              <span class="chart__grid dashes-x" style="top:0"></span><span class="chart__grid dashes-x" style="top:33.33%"></span><span class="chart__grid dashes-x" style="top:66.66%"></span><span class="chart__grid" style="top:100%"></span>
+              <span class="chart__label" style="top:0">100</span><span class="chart__label" style="top:33.33%">75</span><span class="chart__label" style="top:66.66%">50</span><span class="chart__label" style="top:100%">25</span>
+              <div data-tilt-part="area" style="position:absolute;inset:0;pointer-events:none"><svg data-chart-part="area" viewBox="0 0 800 240" preserveAspectRatio="none"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa3f0" stop-opacity=".55"/><stop offset="1" stop-color="#6fa3f0" stop-opacity="0"/></linearGradient></defs><path data-area fill="url(#ag)"/></svg></div>
+              <svg data-chart-part="line" viewBox="0 0 800 240" preserveAspectRatio="none"><path data-line fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+              <span class="chart__guide dashes-y" data-chart-part="guide"></span>
+              <span class="chart__point" data-chart-part="point"></span>
+              <div class="chart__tip" data-chart-part="tooltip"><p data-i18n="dash.tipDate">Sep 2026</p><p class="nowrap" data-i18n="dash.tip">Tier 2 approved</p></div>
+              <div data-tilt-part="end" style="position:absolute;inset:0;pointer-events:none"><span class="chart__pulse" data-end-pulse></span><span class="chart__end" data-chart-part="end"></span></div>
+            </div>
+            <div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+            <div class="alloc" data-stage><span style="flex-grow:45;background:#fff" data-grow="x" data-i="0"></span><span style="flex-grow:35;background:var(--blue-300)" data-grow="x" data-i="1"></span><span style="flex-grow:20;background:var(--blue-400)" data-grow="x" data-i="2"></span></div>
+            <ul class="legend"><li><i style="background:#fff"></i><span data-i18n="dash.l1">Habitat &amp; biodiversity 45%</span></li><li><i style="background:var(--blue-300)"></i><span data-i18n="dash.l2">Waste &amp; plastics 35%</span></li><li><i style="background:var(--blue-400)"></i><span data-i18n="dash.l3">Education 20%</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="px-page">
+  <div class="trust" data-reveal="block">
+    <p class="body-s muted" data-i18n="trust.label">An initiative of Ocean Park Corporation, with</p>
+    <div class="trust__logos" aria-label="Partner organisations (placeholders)"><span>Ocean Park Conservation Foundation</span><span>Partner A</span><span>Partner B</span><span>Partner C</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section px-page" id="about">
+  <div class="about" data-reveal="block">
+    <div class="about__copy">
+      <div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.2" stroke="#1a5edb" stroke-width="1.5" stroke-linecap="round"/></svg></span><span data-i18n="about.pill">About us</span></span></div>
+      <h2 class="h2" data-i18n="about.title">Ocean Park has cared for Hong Kong's nature for nearly 50 years. Now we are asking business to join in.</h2>
+      <p class="body-l muted" data-i18n="about.lead">Business for Nature is a corporate recognition scheme run by Ocean Park Corporation. It gives companies a clear way to act for biodiversity, to show that work, and to do it alongside Ocean Park's conservation teams.</p>
+      <ol class="about__goals">
+        <li class="dashes-x"><span class="about__n">01</span><div><h3 class="title-m" data-i18n="about.g1t">Turn intent into action</h3><p class="body-m muted" data-i18n="about.g1p">A simple self-assessment and three tiers give every company a next step, whatever its size.</p></div></li>
+        <li class="dashes-x"><span class="about__n">02</span><div><h3 class="title-m" data-i18n="about.g2t">Speak the same language as reporting</h3><p class="body-m muted" data-i18n="about.g2p">Criteria follow TNFD and Hong Kong's Biodiversity Strategy and Action Plan, so the work counts in your disclosures too.</p></div></li>
+        <li class="dashes-x"><span class="about__n">03</span><div><h3 class="title-m" data-i18n="about.g3t">Work beside the people who do conservation</h3><p class="body-m muted" data-i18n="about.g3p">Members join field days, talks and projects with Ocean Park and the Ocean Park Conservation Foundation.</p></div></li>
+      </ol>
+      <a class="btn btn--dark" href="#" data-btn="dark" style="margin-top:2rem" data-i18n="about.cta">More about the scheme</a>
+    </div>
+    <figure class="about__media">
+      <img src="img/about-mangrove.jpg" alt="Mangrove trees standing in calm water" loading="lazy" width="1200" height="800">
+      <figcaption class="about__badge"><img src="img/op-logo-50.webp" alt="" width="823" height="283"><span><b data-i18n="about.badge1">Since 1977</b><span data-i18n="about.badge2">Ocean Park Corporation, Hong Kong</span></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ WHY JOIN (bento) ============ -->
+<section class="section px-page" id="why">
+  <div class="shead dashes-x" data-heading>
+    <div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6L8 2Z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span data-i18n="why.pill">Why join</span></span></div>
+    <div class="shead__title" data-reveal="heading"><h2 class="h2" data-mask data-i18n="why.title">Recognition that follows real action, not a logo on a poster.</h2></div>
+  </div>
+  <div class="bento" data-reveal="block">
+    <article class="b-progress" data-card>
+      <div><h3 class="title-m" data-i18n="why.c1t">Progress you can measure</h3><p class="body-m muted" style="padding-top:.75rem" data-i18n="why.c1p">Every action you log counts towards your tier. Your dashboard shows each quarter against the threshold for the next tier.</p></div>
+      <div class="bars" aria-hidden="true" data-stage>
+        <div data-grow="y" data-i="0"><span class="light" style="height:2.5rem"></span><span class="dark"></span></div>
+        <div data-grow="y" data-i="1"><span class="light" style="height:4rem"></span><span class="dark"></span></div>
+        <div data-grow="y" data-i="2"><span class="light" style="height:3.25rem"></span><span class="dark"></span></div>
+        <div data-grow="y" data-i="3"><span class="light" style="height:6.5rem"></span><span class="dark"></span></div>
+        <div data-grow="y" data-i="4"><span class="light" style="height:5.5rem"></span><span class="dark"></span></div>
+        <div data-grow="y" data-i="5"><span class="light" style="height:8.75rem"></span><span class="dark"></span></div>
+        <div data-grow="y" data-i="6"><span class="light" style="height:11.5rem"></span><span class="dark"></span></div>
+        <span class="bars__line dashes-x" style="top:7.25rem" data-grow="x" data-i="0" data-after="560"></span>
+        <span class="bars__tag" style="top:4.75rem" data-grow="fade" data-i="0" data-after="760" data-i18n="why.c1tag">Tier 2 at 60 points</span>
+      </div>
+    </article>
+    <article class="b-calendar" data-card>
+      <div><h3 class="title-m" data-i18n="why.c2t">Activities every month</h3><p class="body-m muted" style="padding-top:.5rem" data-i18n="why.c2p">Beach clean-ups, talks and site visits, open by tier.</p></div>
+      <ol class="days" data-stage>
+        <li data-tile="0"><span class="body-s muted">M</span><span class="d-done">5</span></li>
+        <li data-tile="1"><span class="body-s muted">T</span><span class="d-done">6</span></li>
+        <li data-tile="2"><span class="body-s muted">W</span><span class="d-done">7</span></li>
+        <li data-tile="3"><span class="body-s muted">T</span><span class="d-today">8</span></li>
+        <li data-tile="4"><span class="body-s muted">F</span><span class="d-next">9</span></li>
+        <li data-tile="5"><span class="body-s muted">S</span><span class="d-next">10</span></li>
+        <li data-tile="6"><span class="body-s muted">S</span><span class="d-off">11</span></li>
+      </ol>
+    </article>
+    <article class="b-assess" data-card id="assess">
+      <svg class="art-dots" viewBox="0 0 352 288" aria-hidden="true" data-fade-art></svg>
+      <canvas data-flow="recall" aria-hidden="true"></canvas>
+      <p class="fig-xl" data-count>3 min</p>
+      <ol class="recall dashes-y" data-recall>
+        <li><span class="dot" style="background:#fff"></span><p class="body-s on-dark-soft" data-i18n="why.c3a">Start</p><p class="body-m" data-i18n="why.c3b">12 questions on your operations</p></li>
+        <li><span class="dot" style="background:var(--lime)"></span><p class="body-s on-dark-soft" data-i18n="why.c3c">Result</p><p class="body-m" data-i18n="why.c3d">Your score and suggested tier</p></li>
+      </ol>
+      <div><h3 class="title-m" data-i18n="why.c3t">Self-assessment, result on the spot</h3><p class="body-m on-dark-muted" style="padding-top:.75rem" data-i18n="why.c3p">No account needed to try it. Save the result to your company profile when you join.</p></div>
+    </article>
+    <article class="b-members" data-card>
+      <div><h3 class="title-m" data-i18n="why.c4t">A network that acts</h3><p class="body-s muted" data-i18n="why.c4s">Member companies, demo figure</p></div>
+      <p style="display:flex;align-items:baseline;gap:.5rem"><span class="fig-xl" data-count>128</span><span class="fig-m" data-i18n="why.c4u">members</span></p>
+      <p class="body-m muted" data-i18n="why.c4p">Listed in the public directory, by industry and tier.</p>
+    </article>
+    <article class="b-secure" data-card>
+      <div style="max-width:27rem"><h3 class="title-m" data-i18n="why.c5t">One secure account for your company</h3><p class="body-m muted" style="padding-top:.25rem" data-i18n="why.c5p">Upload documents and apply for events from one place, protected by two-step sign-in.</p></div>
+      <div class="chips body-m"><span class="c" data-i18n="why.c5a">Password</span><span class="muted">+</span><span class="c" data-i18n="why.c5b">One-time code</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ THREE TIERS ============ -->
+<section class="section px-page" id="tiers">
+  <div class="shead dashes-x" data-heading>
+    <div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="9" width="3" height="5.5" rx="1" stroke="#1a5edb" stroke-width="1.3"/><rect x="6.5" y="5.5" width="3" height="9" rx="1" stroke="#1a5edb" stroke-width="1.3"/><rect x="11.5" y="1.5" width="3" height="13" rx="1" stroke="#1a5edb" stroke-width="1.3"/></svg></span><span data-i18n="tiers.pill">The scheme</span></span></div>
+    <div class="shead__title" data-reveal="heading"><h2 class="h2" data-mask data-i18n="tiers.title">Three tiers. Start where you are, and move up.</h2><p class="body-m muted" data-i18n="tiers.lead">Your self-assessment score suggests a starting tier. Ocean Park reviews your documents before a tier is confirmed, and tiers are renewed each year.</p></div>
+  </div>
+  <div class="rail" data-rail>
+    <div class="rail__grid">
+      <article class="tier" data-reveal="block" data-card data-delay="0">
+        <div class="tier__art" style="background:var(--g-tile-1)"><span class="stamp-tag">TIER 1</span><svg viewBox="0 0 448 308" aria-hidden="true" data-art="supporter"></svg></div>
+        <div class="tier__body">
+          <div class="tier__head"><h3 class="tier__name" data-i18n="tiers.t1">Supporter</h3><div class="tier__fig"><p class="body-s muted" data-i18n="tiers.score">Score</p><p class="fig-m" data-count>30+</p></div></div>
+          <p class="body-m muted" style="padding-top:.5rem" data-i18n="tiers.t1p">You have made a public pledge and started to measure.</p>
+          <dl class="dashes-x"><div style="border-bottom:1px solid;border-image:repeating-linear-gradient(to right,var(--dashed) 0 .125rem,transparent .125rem .1875rem) 1"><dt data-i18n="tiers.k1">What you get</dt><dd data-i18n="tiers.t1v1">Badge and directory listing</dd></div><div><dt data-i18n="tiers.k2">Events</dt><dd data-i18n="tiers.t1v2">Open events</dd></div></dl>
+        </div>
+      </article>
+      <article class="tier" data-reveal="block" data-card data-delay="90">
+        <div class="tier__art" style="background:var(--g-tile-2)"><span class="stamp-tag">TIER 2</span><svg viewBox="0 0 448 308" aria-hidden="true" data-art="partner"></svg></div>
+        <div class="tier__body">
+          <div class="tier__head"><h3 class="tier__name" data-i18n="tiers.t2">Partner</h3><div class="tier__fig"><p class="body-s muted" data-i18n="tiers.score">Score</p><p class="fig-m" data-count>60+</p></div></div>
+          <p class="body-m muted" style="padding-top:.5rem" data-i18n="tiers.t2p">You report actions every year and run staff programmes.</p>
+          <dl class="dashes-x"><div style="border-bottom:1px solid;border-image:repeating-linear-gradient(to right,var(--dashed) 0 .125rem,transparent .125rem .1875rem) 1"><dt data-i18n="tiers.k1">What you get</dt><dd data-i18n="tiers.t2v1">Featured story, partner logo</dd></div><div><dt data-i18n="tiers.k2">Events</dt><dd data-i18n="tiers.t2v2">Tier 2 field days</dd></div></dl>
+        </div>
+      </article>
+      <article class="tier" data-reveal="block" data-card data-delay="180">
+        <div class="tier__art" style="background:var(--g-tile-3)"><span class="stamp-tag">TIER 3</span><svg viewBox="0 0 448 308" aria-hidden="true" data-art="champion"></svg></div>
+        <div class="tier__body">
+          <div class="tier__head"><h3 class="tier__name" data-i18n="tiers.t3">Champion</h3><div class="tier__fig"><p class="body-s muted" data-i18n="tiers.score">Score</p><p class="fig-m" data-count>85+</p></div></div>
+          <p class="body-m muted" style="padding-top:.5rem" data-i18n="tiers.t3p">You fund or lead a conservation project with Ocean Park.</p>
+          <dl class="dashes-x"><div style="border-bottom:1px solid;border-image:repeating-linear-gradient(to right,var(--dashed) 0 .125rem,transparent .125rem .1875rem) 1"><dt data-i18n="tiers.k1">What you get</dt><dd data-i18n="tiers.t3v1">Annual award, homepage feature</dd></div><div><dt data-i18n="tiers.k2">Events</dt><dd data-i18n="tiers.t3v2">All events, leaders' forum</dd></div></dl>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="rail__bar" aria-hidden="true"><div><i data-rail-thumb style="width:73%"></i></div></div>
+</section>
+
+<!-- ============ HOW TO JOIN (dark block) ============ -->
+<section class="section px-page" id="join">
+  <div class="steps-block" data-openup>
+    <svg class="dots-tl" width="420" height="380" viewBox="0 0 420 380" aria-hidden="true" data-dots="tl"></svg>
+    <svg class="dots-br" width="400" height="360" viewBox="0 0 400 360" aria-hidden="true" data-dots="br"></svg>
+    <canvas data-flow="left" aria-hidden="true"></canvas>
+    <canvas data-flow="right" aria-hidden="true"></canvas>
+    <div class="steps-head" data-reveal="block">
+      <span class="pill pill--glass" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="steps.pill">How to join</span></span>
+      <h2 class="h2" data-i18n="steps.title">About four weeks from sign-up to your first recognition.</h2>
+    </div>
+    <ol class="steps" data-steps>
+      <span class="steps__plate" style="opacity:0" data-steps-plate></span>
+      <li data-reveal="block" data-delay="60"><div class="steps__num left"><span class="body-s on-dark-muted" data-i18n="steps.d1">5 min</span><span class="tile" data-step-tile>01</span></div><div class="right"><h3 class="title-m" data-i18n="steps.t1">Create a company account</h3><p class="body-m on-dark-muted" style="padding-top:.5rem;max-width:25rem" data-i18n="steps.p1">One account per company, with two-step sign-in. Add colleagues later.</p></div></li>
+      <li data-reveal="block" data-delay="60"><div class="left txt-r"><h3 class="title-m" data-i18n="steps.t2">Take the self-assessment</h3><p class="body-m on-dark-muted" style="padding-top:.5rem" data-i18n="steps.p2">Twelve questions. You see your score and suggested tier straight away.</p></div><div class="steps__num right"><span class="tile" data-step-tile>02</span><span class="body-s on-dark-muted" data-i18n="steps.d2">3 min</span></div></li>
+      <li data-reveal="block" data-delay="60"><div class="steps__num left"><span class="body-s on-dark-muted" data-i18n="steps.d3">2–3 weeks</span><span class="tile" data-step-tile>03</span></div><div class="right"><h3 class="title-m" data-i18n="steps.t3">Upload your documents</h3><p class="body-m on-dark-muted" style="padding-top:.5rem;max-width:25rem" data-i18n="steps.p3">Policies and evidence of actions. Ocean Park reviews them and may ask questions.</p></div></li>
+      <li data-reveal="block" data-delay="60"><div class="left txt-r"><h3 class="title-m" data-i18n="steps.t4">Get recognised</h3><p class="body-m on-dark-muted" style="padding-top:.5rem" data-i18n="steps.p4">Your tier badge, a directory listing, and access to member activities.</p></div><div class="steps__num right"><span class="tile" data-step-tile>04</span><span class="body-s on-dark-muted" data-i18n="steps.d4">Same day</span></div></li>
+      <span class="steps__line dashes-y" data-steps-line></span>
+      <span class="steps__mark steps__mark--first" data-mark="0"></span><span class="steps__mark" data-mark="1"></span><span class="steps__mark" data-mark="2"></span><span class="steps__mark" data-mark="3"></span>
+    </ol>
+    <ol class="steps-m" data-steps>
+      <span class="steps__plate" style="opacity:0" data-steps-plate></span>
+      <li><span class="tile" data-step-tile>01</span><div><p class="title-m" data-i18n="steps.t1">Create a company account</p><p class="body-m on-dark-muted" style="padding-top:.25rem" data-i18n="steps.p1">One account per company, with two-step sign-in. Add colleagues later.</p></div></li>
+      <li><span class="tile" data-step-tile>02</span><div><p class="title-m" data-i18n="steps.t2">Take the self-assessment</p><p class="body-m on-dark-muted" style="padding-top:.25rem" data-i18n="steps.p2">Twelve questions. You see your score and suggested tier straight away.</p></div></li>
+      <li><span class="tile" data-step-tile>03</span><div><p class="title-m" data-i18n="steps.t3">Upload your documents</p><p class="body-m on-dark-muted" style="padding-top:.25rem" data-i18n="steps.p3">Policies and evidence of actions. Ocean Park reviews them and may ask questions.</p></div></li>
+      <li><span class="tile" data-step-tile>04</span><div><p class="title-m" data-i18n="steps.t4">Get recognised</p><p class="body-m on-dark-muted" style="padding-top:.25rem" data-i18n="steps.p4">Your tier badge, a directory listing, and access to member activities.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FEATURED COMPANIES ============ -->
+<section class="section px-page" id="stories">
+  <div class="shead dashes-x" data-heading>
+    <div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 3.5h12v9H2z" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 7h6M5 9.5h4" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="stories.pill">Featured companies</span></span></div>
+    <div class="shead__title" data-reveal="heading"><h2 class="h2" data-mask data-i18n-html="stories.title">What members did<br>this year.</h2></div>
+  </div>
+  <div class="rail" data-rail>
+    <div class="rail__grid">
+      <article class="story" data-reveal="block" data-card data-delay="0">
+        <div class="story__panel"><div class="story__cap"><span class="body-s muted" data-i18n="stories.s1c">Plastic removed, tonnes</span><span class="body-m ink" style="font-weight:500">12.4 t</span></div>
+          <div aria-hidden="true"><div class="minibars" data-stage><span style="height:1.5rem;background:var(--blue-200)" data-grow="y" data-i="0"></span><span style="height:2.4rem;background:var(--blue-300)" data-grow="y" data-i="1"></span><span style="height:3.3rem;background:var(--blue-400)" data-grow="y" data-i="2"></span><span style="height:4.4rem;background:var(--blue-500)" data-grow="y" data-i="3"></span><span style="height:5.6rem;background:var(--blue-600)" data-grow="y" data-i="4"></span><span style="height:6.875rem;background:var(--g-bar)" data-grow="y" data-i="5"></span></div><div class="minilabels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div></div></div>
+        <p class="body-s link" style="padding-top:2.5rem" data-i18n="stories.s1e">Logistics · Tier 2 · sample company</p>
+        <h3 class="title-l" style="padding-top:.75rem" data-i18n="stories.s1t">Took 12 tonnes of plastic out of its supply chain</h3>
+        <p class="body-m muted" style="padding-top:1rem" data-i18n="stories.s1p">Reusable crates replaced shrink wrap at four warehouses, one site a month.</p>
+      </article>
+      <article class="story" data-reveal="block" data-card data-delay="90">
+        <div class="story__panel"><div class="story__cap"><span class="body-s muted" data-i18n="stories.s2c">Staff volunteer hours</span><span class="body-m ink" style="font-weight:500">3,200 h</span></div>
+          <div aria-hidden="true"><div class="minibars" data-stage><span style="height:1.4rem;background:var(--blue-100)" data-grow="y" data-i="0"></span><span style="height:1.6rem;background:var(--blue-100)" data-grow="y" data-i="1"></span><span style="height:5.2rem;background:var(--g-bar)" data-grow="y" data-i="2"></span><span style="height:1.5rem;background:var(--blue-100)" data-grow="y" data-i="3"></span><span style="height:1.8rem;background:var(--blue-100)" data-grow="y" data-i="4"></span><span style="height:6.2rem;background:var(--g-bar)" data-grow="y" data-i="5"></span><span style="height:1.6rem;background:var(--blue-100)" data-grow="y" data-i="6"></span><span style="height:1.4rem;background:var(--blue-100)" data-grow="y" data-i="7"></span><span style="height:6.875rem;background:var(--g-bar)" data-grow="y" data-i="8"></span><span style="height:1.9rem;background:var(--blue-100)" data-grow="y" data-i="9"></span><span style="height:2.1rem;background:var(--blue-100)" data-grow="y" data-i="10"></span><span style="height:4.8rem;background:var(--g-bar)" data-grow="y" data-i="11"></span></div><div class="minilabels"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div></div>
+        <p class="body-s link" style="padding-top:2.5rem" data-i18n="stories.s2e">Hospitality · Tier 1 · sample company</p>
+        <h3 class="title-l" style="padding-top:.75rem" data-i18n="stories.s2t">Turned four team days into 3,200 volunteer hours</h3>
+        <p class="body-m muted" style="padding-top:1rem" data-i18n="stories.s2p">Quarterly beach and hillside clean-ups, booked through member activities.</p>
+      </article>
+      <article class="story" data-reveal="block" data-card data-delay="180">
+        <div class="story__panel"><div class="story__cap"><span class="body-s muted" data-i18n="stories.s3c">Coral nursery project</span><span class="body-m ink" style="font-weight:500">HK$800k</span></div>
+          <div class="tl" data-stage>
+            <span class="tl__track" data-grow="x" data-i="0"></span><span class="tl__done" data-grow="x" data-i="0" data-after="360"></span>
+            <span class="tl__m" style="left:0;background:var(--brand)" data-grow="fade" data-i="0"></span><span class="tl__m" style="left:calc(50% - .5rem);background:var(--brand)" data-grow="fade" data-i="0" data-after="300"></span><span class="tl__m" style="right:0;border-color:var(--ink);background:var(--soft)" data-grow="fade" data-i="0" data-after="600"></span>
+            <p class="tl__lab" style="left:0"><b>Jan</b><span class="muted" data-i18n="stories.s3a">Funded</span></p><p class="tl__lab" style="left:50%;transform:translateX(-50%);text-align:center"><b>Jun</b><span class="muted" data-i18n="stories.s3b">Planted</span></p><p class="tl__lab" style="right:0;text-align:right"><b>Dec</b><span class="muted" data-i18n="stories.s3d">Survey</span></p>
+          </div></div>
+        <p class="body-s link" style="padding-top:2.5rem" data-i18n="stories.s3e">Banking · Tier 3 · sample company</p>
+        <h3 class="title-l" style="padding-top:.75rem" data-i18n="stories.s3t">Funded a coral nursery from first frame to first survey</h3>
+        <p class="body-m muted" style="padding-top:1rem" data-i18n="stories.s3p">Run with Ocean Park's marine team, with staff joining the planting dives.</p>
+      </article>
+    </div>
+  </div>
+  <div class="rail__bar" aria-hidden="true"><div><i data-rail-thumb style="width:73%"></i></div></div>
+</section>
+
+<!-- ============ DIRECTORY + IMPACT ============ -->
+<section class="section px-page duo" id="directory" data-openup>
+  <article class="dir" data-reveal="block">
+    <svg class="cube" viewBox="0 0 690 460" fill="none" aria-hidden="true" data-cube>
+      <defs><radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(614 170) scale(290)"><stop offset=".35"/><stop offset="1" stop-opacity="0"/></radialGradient><mask id="cm" maskUnits="userSpaceOnUse" x="0" y="0" width="690" height="460" style="mask-type:alpha"><rect width="690" height="460" fill="url(#cg)"/></mask></defs>
+      <g mask="url(#cm)">
+        <path d="M417 170L613.5 283.6V510.4L417 397V170Z" fill="#3d7fe6" stroke="#3d7fe6" stroke-width="17" stroke-linejoin="round"/>
+        <path d="M810 170L613.5 283.6V510.4L810 397V170Z" fill="#0055b2" stroke="#003b80" stroke-width="17" stroke-linejoin="round"/>
+        <path d="M613.5 56.7L810 170.2 613.5 283.6 417 170.2 613.5 56.7Z" fill="#6fa3f0" stroke="#a3c6f6" stroke-width="17" stroke-linejoin="round"/>
+        <path d="M613.5 132.4L679 170.2 613.5 208 548 170.2 613.5 132.4Z" fill="#062a5e" data-lid-shade style="opacity:0"/>
+        <path d="M613.5 132.4L679 170.2 613.5 208 548 170.2 613.5 132.4Z" fill="#daff60" data-lid/>
+        <path d="M679 94.6L482.6 208V434.8M548 94.6L744.4 208V434.8M417 245.8L613.5 359.2 810 245.8M744.4 132.4L548 245.8V472.6M482.6 132.4L679 245.8V472.6M417 321.4L613.5 434.8 810 321.4" stroke="#fff" stroke-opacity=".3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <span class="pill pill--glass" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="dir.pill">Member directory</span></span>
+    <div style="width:19.5rem">
+      <h3 class="h3" data-i18n="dir.title">Find who is already acting</h3>
+      <p class="body-m" style="padding:1rem 0 2rem" data-i18n="dir.p">Search members by industry, district and tier. Every listing links to the company's actions and stories.</p>
+      <a class="btn btn--light" href="#" data-btn="light" data-i18n="dir.cta">Browse the directory</a>
+    </div>
+  </article>
+  <article class="impact" data-reveal="block" data-delay="90">
+    <span class="pill pill--soft" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><path d="M2 13.5h12M4 11V7M8 11V3M12 11V5.5" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="impact.pill">Impact so far</span></span>
+    <div class="impact__row"><p class="fig-xl nowrap" data-count>41,000</p><p class="body-m muted" style="width:15.5rem" data-i18n="impact.p">volunteer hours by member staff since the scheme began. Demo figure.</p></div>
+    <div style="width:100%">
+      <p class="body-s muted" data-i18n="impact.split">128 members by tier</p>
+      <div class="split" data-stage><span style="flex-grow:74;background:var(--blue-300)" data-grow="x" data-i="0"></span><span style="flex-grow:38;background:var(--blue-600)" data-grow="x" data-i="1"></span><span style="flex-grow:16;background:var(--blue-900)" data-grow="x" data-i="2"></span></div>
+      <div class="impact__nums body-m"><p><span data-count>74</span> <span class="muted" data-i18n="tiers.t1">Supporter</span></p><p><span data-count>38</span> <span class="muted" data-i18n="tiers.t2">Partner</span></p><p><span data-count>16</span> <span class="muted" data-i18n="tiers.t3">Champion</span></p></div>
+    </div>
+    <a class="btn btn--dark" href="#" data-btn="dark" style="margin-top:auto" data-i18n="impact.cta">Read the annual report</a>
+  </article>
+</section>
+
+<!-- ============ ACTIVITIES + NEWS ============ -->
+<section class="section px-page" id="activities">
+  <div class="shead dashes-x" data-heading>
+    <div><span class="pill pill--light" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="#1a5edb" stroke-width="1.3"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="#1a5edb" stroke-width="1.3" stroke-linecap="round"/></svg></span><span data-i18n="act.pill">Activities</span></span></div>
+    <div class="shead__title" data-reveal="heading"><h2 class="h2" data-mask data-i18n="act.title">Coming up for members.</h2><p class="body-m muted" data-i18n="act.lead">Sign in to apply. Each activity shows which tiers can join.</p></div>
+  </div>
+  <div class="rail" data-rail>
+    <div class="rail__grid">
+      <article class="event" data-reveal="block" data-card data-delay="0">
+        <div class="event__img" style="background:var(--g-tile-1)"><svg viewBox="0 0 400 192" preserveAspectRatio="xMidYMid slice" data-evart="wave" aria-hidden="true"></svg><p class="event__date"><b>18</b><small>Jan</small></p></div>
+        <div class="event__body"><div class="event__meta"><span class="tchip tchip--1" data-i18n="act.all">All tiers</span><span class="body-s muted" data-i18n="act.e1w">Shek O · Half day</span></div><h3 class="title-m" data-i18n="act.e1t">Beach clean-up and microplastic count</h3>
+          <div class="event__foot"><span class="muted" data-i18n="act.e1s">32 of 60 places left</span><a href="#" class="link" data-nav data-i18n="act.apply">Apply</a></div></div>
+      </article>
+      <article class="event" data-reveal="block" data-card data-delay="90">
+        <div class="event__img" style="background:var(--g-tile-2)"><svg viewBox="0 0 400 192" preserveAspectRatio="xMidYMid slice" data-evart="grid" aria-hidden="true"></svg><p class="event__date"><b>14</b><small>Feb</small></p></div>
+        <div class="event__body"><div class="event__meta"><span class="tchip tchip--2" data-i18n="act.t2">Tier 2 and above</span><span class="body-s muted" data-i18n="act.e2w">Mai Po · Full day</span></div><h3 class="title-m" data-i18n="act.e2t">Mangrove restoration field day</h3>
+          <div class="event__foot"><span class="muted" data-i18n="act.e2s">12 of 30 places left</span><a href="#" class="link" data-nav data-i18n="act.apply">Apply</a></div></div>
+      </article>
+      <article class="event" data-reveal="block" data-card data-delay="180">
+        <div class="event__img" style="background:var(--g-tile-3)"><svg viewBox="0 0 400 192" preserveAspectRatio="xMidYMid slice" data-evart="rings" aria-hidden="true"></svg><p class="event__date"><b>06</b><small>Mar</small></p></div>
+        <div class="event__body"><div class="event__meta"><span class="tchip tchip--3" data-i18n="act.t3">Tier 3</span><span class="body-s muted" data-i18n="act.e3w">Ocean Park · Evening</span></div><h3 class="title-m" data-i18n="act.e3t">Leaders' forum: preparing a TNFD report</h3>
+          <div class="event__foot"><span class="muted" data-i18n="act.e3s">By invitation</span><a href="#" class="link" data-nav data-i18n="act.more">Details</a></div></div>
+      </article>
+    </div>
+  </div>
+  <div class="rail__bar" aria-hidden="true"><div><i data-rail-thumb style="width:73%"></i></div></div>
+
+  <div class="news" data-reveal="block">
+    <div><p class="eyebrow link" data-i18n="news.eyebrow">News &amp; resources</p><h3 class="h3" style="padding-top:.75rem" data-i18n="news.title">Guides and updates</h3></div>
+    <ul>
+      <li><a href="#" class="dashes-x"><span class="body-s muted">12 Dec 2026</span><span class="title-m" data-i18n="news.n1">A plain guide to TNFD for Hong Kong SMEs</span><span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a href="#" class="dashes-x"><span class="body-s muted">28 Nov 2026</span><span class="title-m" data-i18n="news.n2">Applications for 2027 tiers are now open</span><span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a href="#" class="dashes-x"><span class="body-s muted">03 Nov 2026</span><span class="title-m" data-i18n="news.n3">What the Hong Kong Biodiversity Action Plan means for business</span><span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="section px-page" id="newsletter">
+  <div class="nl" data-reveal="block">
+    <div class="nl__copy">
+      <div>
+        <span class="pill pill--soft" data-pill><span data-pill-icon><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#1a5edb" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" stroke="#1a5edb" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span data-i18n="nl.pill">Nature notes</span></span>
+        <h2 class="h3" data-i18n="nl.title">One short email on business and nature, once a month</h2>
+        <p class="body-m muted lead" data-i18n="nl.p">New activities, member stories and one practical guide. From Ocean Park's conservation team.</p>
+      </div>
+      <div>
+        <form data-newsletter><label><span class="sr-only" data-i18n="nl.label">Work email</span><input type="email" required autocomplete="email" placeholder="Work email" data-i18n-ph="nl.label"><span class="nl__rule" data-focus-rule></span></label><button type="submit" class="btn btn--dark btn--sm" data-btn="dark" data-i18n="nl.cta">Subscribe</button></form>
+        <p class="body-s muted" style="padding-top:1rem" data-i18n="nl.note">Unsubscribe any time.</p>
+      </div>
+    </div>
+    <div class="nl__panel" aria-hidden="true">
+      <svg class="bigdots" data-bigdots preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="env-wrap" data-envelope>
+        <div class="env-pose" data-envelope-pose>
+          <span style="transform:translateZ(-.125rem)"></span><span style="transform:translateZ(-.25rem)"></span><span style="transform:translateZ(-.375rem)"></span><span style="transform:translateZ(-.5rem)"></span><span style="transform:translateZ(-.625rem)"></span>
+          <div class="env-face"><svg viewBox="0 0 400 270" fill="none"><path d="M0 0L200 140 400 0" stroke="#6fa3f0" stroke-width="2"/><path d="M0 270L160 112M400 270L240 112" stroke="#3d7fe6" stroke-width="2"/><rect x="318" y="22" width="56" height="64" rx="6" fill="#daff60"/><rect x="331" y="50" width="6" height="22" rx="2" fill="#1f2126"/><rect x="343" y="42" width="6" height="30" rx="2" fill="#1f2126"/><rect x="355" y="34" width="6" height="38" rx="2" fill="#1f2126"/></svg><p data-i18n="nl.env">From Ocean Park → to your team</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<span data-footer-end style="display:block;height:1px;margin-bottom:-1px" aria-hidden="true"></span>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div class="under" data-footer-under>
+  <footer>
+    <div class="px-page">
+      <div class="foot">
+        <div>
+          <p class="title-l" style="width:22rem" data-i18n="foot.tag">A corporate recognition scheme for nature in Hong Kong</p>
+          <div style="display:flex;gap:.75rem;padding-top:2rem"><a class="btn btn--outline" href="#" data-btn="outline">LinkedIn</a><a class="btn btn--outline" href="#" data-btn="outline">Instagram</a></div>
+        </div>
+        <nav aria-label="Scheme"><p class="body-s on-dark-soft" data-i18n="foot.c1">Scheme</p><ul class="ui"><li><a href="#about" data-nav data-i18n="nav.about">About</a></li><li><a href="#why" data-nav data-i18n="nav.why">Why join</a></li><li><a href="#tiers" data-nav data-i18n="foot.tiers">Three tiers</a></li><li><a href="#" data-nav data-i18n="foot.faq">FAQ</a></li></ul></nav>
+        <nav aria-label="Members"><p class="body-s on-dark-soft" data-i18n="nav.members">Members</p><ul class="ui"><li><a href="#" data-nav data-i18n="foot.account">My account</a></li><li><a href="#directory" data-nav data-i18n="foot.dir">Directory</a></li><li><a href="#activities" data-nav data-i18n="nav.activities">Activities</a></li><li><a href="#" data-nav data-i18n="foot.news">News &amp; blog</a></li></ul></nav>
+        <nav aria-label="Contact"><p class="body-s on-dark-soft" data-i18n="foot.c3">Contact</p><ul class="ui"><li><a href="#" data-nav data-i18n="foot.contact">Contact us</a></li><li><a href="#" data-nav>WhatsApp</a></li><li><a href="https://www.oceanpark.com.hk/en" data-nav>Ocean Park</a></li></ul></nav>
+      </div>
+      <div class="foot__legal dashes-x">
+        <p data-i18n="foot.disc">Business for Nature recognises actions companies report and Ocean Park reviews. A tier is not a certification of a company's overall environmental performance.</p>
+        <div><p><a href="#" data-nav data-i18n="foot.privacy">Privacy policy</a> · <a href="#" data-nav data-i18n="foot.terms">Terms &amp; conditions</a></p><p style="display:flex;gap:1.5rem;justify-content:flex-end"><span>© 2027 Ocean Park Corporation</span><a href="#top" data-nav><span data-i18n="foot.top">Back to top</span> <span aria-hidden="true" style="display:inline-block">↑</span></a></p></div>
+      </div>
+    </div>
+    <div class="px-page" aria-hidden="true"><div class="wordmark"><p><span data-wordmark><span>for Nature</span></span></p><span></span></div></div>
+  </footer>
+</div>
+
+<!-- ============ FLOATING ============ -->
+<a class="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.6 2 2.6 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.7 1.5-.5.4-1.4.6-2.7.1-1.6-.6-3.3-2.2-4.2-3.7-.8-1.3-.8-2.5-.4-3.3Z" fill="#fff"/></svg><span data-i18n="wa">Ask us on WhatsApp</span><i></i></a>
+
+<div class="survey" role="dialog" aria-labelledby="survey-q" data-survey hidden>
+  <button type="button" class="survey__close" aria-label="Close" data-survey-close><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  <p class="eyebrow link" data-i18n="sv.eyebrow">30-second survey</p>
+  <p class="title-m" id="survey-q" style="padding:.5rem 2rem 0 0" data-i18n="sv.q">Is your company preparing nature-related (TNFD) disclosures?</p>
+  <div class="survey__opts" data-survey-opts>
+    <button type="button" data-i18n="sv.a1">Yes, already reporting</button><button type="button" data-i18n="sv.a2">Planning to in 1–2 years</button><button type="button" data-i18n="sv.a3">Not yet</button><button type="button" data-i18n="sv.a4">What is TNFD?</button>
+  </div>
+  <p class="body-m" style="padding-top:1rem" data-survey-thanks hidden data-i18n="sv.thanks">Thank you. Your answer helps us plan the right activities.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
