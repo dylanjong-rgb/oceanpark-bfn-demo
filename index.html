@@ -14,7 +14,7 @@ try{var q=new URLSearchParams(location.search).get("lang");var l=q||localStorage
 /* preloader flag before first paint; a 5 s timer lifts it if the runtime never runs */
 try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("bfn-seen")){var d=document.documentElement;d.setAttribute("data-preloader","");window.__preloaderTimer=setTimeout(function(){d.removeAttribute("data-preloader")},5000)}}catch(e){}
 </script>
-<link rel="stylesheet" href="css/bfn.css">
+<link rel="stylesheet" href="css/bfn.css?v=20261223f">
 </head>
 <body>
 <div class="pre-cover" aria-hidden="true"></div>
@@ -39,8 +39,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
     <header class="header" data-site-header>
       <div class="header__side">
         <a class="logo" href="#top" data-logo>
-          <svg data-logo-mark viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="5" height="8" rx="1.6" fill="#fff"/><rect x="8.5" y="7" width="5" height="14" rx="1.6" fill="#fff"/><rect x="16" y="1" width="5" height="20" rx="1.6" fill="#daff60"/></svg>
-          <span class="logo__text"><span class="logo__name">Business for Nature</span><span class="logo__by" data-i18n="logo.by">by Ocean Park Corporation</span></span>
+          <span class="logo__plate"><img src="img/op-logo-50.webp" width="823" height="283" alt="Ocean Park Hong Kong 香港海洋公園 · 50th anniversary"></span>
         </a>
       </div>
       <nav class="nav" aria-label="Main">
@@ -353,8 +352,8 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
     <div class="rail__grid">
       <article class="event" data-reveal="block" data-card data-delay="0">
         <div class="event__img" style="background:var(--g-tile-1)"><svg viewBox="0 0 400 192" preserveAspectRatio="xMidYMid slice" data-evart="wave" aria-hidden="true"></svg><p class="event__date"><b>18</b><small>Jan</small></p></div>
-        <div class="event__body"><div class="event__meta"><span class="tchip tchip--1" data-i18n="act.all">All tiers</span><span class="body-s muted" data-i18n="act.e1w">Shek O · Half day</span></div><h3 class="title-m" data-i18n="act.e1t">Beach clean-up and microplastic count</h3>
-          <div class="event__foot"><span class="muted" data-i18n="act.e1s">32 of 60 places left</span><a href="#" class="link" data-nav data-i18n="act.apply">Apply</a></div></div>
+        <div class="event__body"><div class="event__meta"><span class="tchip tchip--1" data-i18n="act.all">All tiers</span><span class="body-s muted" data-i18n="act.e1w">Shek O · Half day</span></div><h3 class="title-m"><a href="event.html" data-i18n="act.e1t">Beach clean-up and microplastic count</a></h3>
+          <div class="event__foot"><span class="muted" data-i18n="act.e1s">32 of 60 places left</span><a href="event.html" class="link" data-nav data-i18n="act.more">Details</a></div></div>
       </article>
       <article class="event" data-reveal="block" data-card data-delay="90">
         <div class="event__img" style="background:var(--g-tile-2)"><svg viewBox="0 0 400 192" preserveAspectRatio="xMidYMid slice" data-evart="grid" aria-hidden="true"></svg><p class="event__date"><b>14</b><small>Feb</small></p></div>
@@ -416,6 +415,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
       <div class="foot">
         <div>
           <p class="title-l" style="width:22rem" data-i18n="foot.tag">A corporate recognition scheme for nature in Hong Kong</p>
+          <div class="foot__org"><p class="body-s on-dark-soft" data-i18n="foot.org">Organised by</p><a class="foot__plate" href="https://www.oceanpark.com.hk/en"><img src="img/op-logo-50.webp" width="823" height="283" alt="Ocean Park Hong Kong 香港海洋公園 · 50th anniversary" loading="lazy"></a></div>
           <div style="display:flex;gap:.75rem;padding-top:2rem"><a class="btn btn--outline" href="#" data-btn="outline">LinkedIn</a><a class="btn btn--outline" href="#" data-btn="outline">Instagram</a></div>
         </div>
         <nav aria-label="Scheme"><p class="body-s on-dark-soft" data-i18n="foot.c1">Scheme</p><ul class="ui"><li><a href="#about" data-nav data-i18n="nav.about">About</a></li><li><a href="#why" data-nav data-i18n="nav.why">Why join</a></li><li><a href="#tiers" data-nav data-i18n="foot.tiers">Three tiers</a></li><li><a href="#" data-nav data-i18n="foot.faq">FAQ</a></li></ul></nav>
@@ -445,7 +445,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/app.js"></script>
+<script src="js/i18n.js?v=20261223f"></script>
+<script src="js/app.js?v=20261223f"></script>
 </body>
 </html>

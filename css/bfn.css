@@ -537,7 +537,7 @@ html.js-motion [data-reveal] { opacity: 0; }
 .mega__view { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.35fr) minmax(0, .95fr); gap: 3.5rem; align-items: start; }
 .mega__view.is-out { opacity: 0; transition: opacity .22s ease; pointer-events: none; }
 .mega__head { padding-top: .5rem; text-align: right; }
-.mega__title { overflow: hidden; font-size: 3.75rem; line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
+.mega__title { overflow: hidden; padding: 0 .08em .16em; margin-bottom: -.16em; font-size: 3.75rem; line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
 .mega__title span { display: inline-block; transform: translateY(105%); }
 .mega__lead { max-width: 20rem; margin: 1.25rem 0 0 auto; font-size: .9375rem; line-height: 1.55; color: var(--on-dark-soft); opacity: 0; transform: translateY(.5rem); }
 .mega__rule { align-self: stretch; background: linear-gradient(180deg, rgb(255 255 255 / .28), rgb(255 255 255 / .04)); transform: scaleY(0); transform-origin: top; }
@@ -589,3 +589,97 @@ html[lang^="zh"] .mega__title { letter-spacing: 0; font-weight: 600; }
 /* ---- focus: one ring everywhere (brand on light, lime on blue) ----------- */
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .hero :focus-visible, .bar :focus-visible, .mega :focus-visible, .under :focus-visible, .steps-block :focus-visible { outline-color: var(--lime); }
+
+/* ---- Ocean Park + 50th anniversary logo: a white tab hanging from the top edge ---- */
+.logo__plate { display: flex; align-items: center; padding: .625rem 1.25rem; border-radius: var(--r-panel); background: var(--surface); box-shadow: 0 .75rem 2rem -.5rem rgb(4 25 61 / .3); }
+.logo__plate img { display: block; width: auto; height: 3.25rem; }
+.header .logo { margin-block: -.5rem; }
+.bar .header .logo { margin-block: 0; }
+.bar .logo__plate { padding: .375rem 1rem; }
+.bar .logo__plate img { height: 2.5rem; }
+.foot__org { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; padding-top: 2rem; }
+.foot__plate { display: block; padding: .875rem 1.125rem; border-radius: var(--r-panel); background: var(--surface); transition: transform var(--dur-fast) var(--ease-out); }
+.foot__plate img { display: block; width: auto; height: 3.5rem; }
+@media (hover: hover) { .foot__plate:hover { transform: translateY(-3px); } }
+@media (max-width: 560px) {
+  .logo__plate, .bar .logo__plate { padding: .5rem .875rem; }
+  .logo__plate img, .bar .logo__plate img { height: 2.5rem; }
+  .foot__plate img { height: 3rem; }
+}
+
+/* ---- touch: lighter hero tint (a colour blend over moving photos repaints every frame) ---- */
+@media (hover: none) and (pointer: coarse) {
+  .hero__mask::after { mix-blend-mode: normal; opacity: .32; }
+}
+@media (hover: none) and (pointer: coarse) {
+  /* bigger hit areas without changing the look */
+  .banner__bars button, .range button, .about__cta, .foot__legal a { position: relative; }
+  .banner__bars button::before, .range button::before, .about__cta::before { content: ""; position: absolute; inset: -.625rem -.25rem; }
+  .foot__legal a::before { content: ""; position: absolute; inset: -.75rem -.375rem; }
+  /* no grey flash on tap; taps respond at once */
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+/* ---- event inner page (event.html) ------------------------------------------
+   Order follows Ocean Park's own event pages: crumbs, centred title and date,
+   wide photo with a blue intro under it, then a soft panel with facts, table,
+   place photo, notes and a terms button. */
+.ev-top { position: relative; padding-bottom: 7.5rem; background: linear-gradient(180deg, #04193d 0%, #062a5e 45%, #0055b2 100%); color: var(--on-dark); }
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding-top: 1.5rem; font-size: .875rem; color: var(--on-dark-soft); }
+.crumbs svg { width: .75rem; height: .75rem; opacity: .6; }
+.crumbs a { transition: color var(--dur-fast); }
+.crumbs a:hover { color: var(--on-dark); }
+.crumbs [aria-current] { color: var(--on-dark); }
+.ev-top__copy { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; max-width: 60rem; margin: 0 auto; padding-top: 4rem; text-align: center; }
+.ev-top__chips { display: flex; gap: .5rem; }
+.ev-chip { background: rgb(255 255 255 / .12); color: var(--on-dark); }
+.ev-date { display: inline-flex; align-items: center; gap: .625rem; font-size: 1.0625rem; color: var(--on-dark-soft); }
+.ev-date svg { width: 1.125rem; height: 1.125rem; color: var(--lime); }
+.ev-cover-wrap { margin-top: -4.5rem; position: relative; }
+.ev-cover { overflow: hidden; border-radius: var(--r-card); background: var(--blue-700, #0055b2); box-shadow: 0 1.5rem 3rem -1.5rem rgb(4 25 61 / .45); }
+.ev-cover__img { aspect-ratio: 16 / 6; overflow: hidden; }
+.ev-cover__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ev-cover__intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3rem; padding: 2.5rem 3rem 3rem; background: linear-gradient(135deg, #0055b2, #1a5edb); color: var(--on-dark); }
+.ev-cover__intro .body-l { max-width: 48rem; }
+.ev-cover__cta { display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
+.ev-detail { display: flex; flex-direction: column; gap: 2.5rem; padding: 3.5rem; border-radius: var(--r-card); background: var(--soft); }
+.ev-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; overflow: hidden; border-radius: var(--r-panel); background: var(--blue-200); }
+.ev-fact { display: flex; flex-direction: column; gap: .375rem; padding: 1.25rem 1.5rem; background: var(--surface); }
+.ev-table { overflow-x: auto; border-radius: var(--r-panel); background: var(--surface); }
+.ev-table table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.ev-table th { padding: 1rem 1.5rem; background: var(--blue-600); color: var(--on-dark); font-weight: 500; text-align: left; white-space: nowrap; }
+.ev-table td { padding: 1.125rem 1.5rem; border-top: 1px solid var(--blue-100); vertical-align: top; }
+.ev-table td:first-child { width: 7rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ev-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.25rem; align-items: end; }
+.ev-fig { display: flex; flex-direction: column; gap: 1rem; margin: 0; }
+.ev-fig img { display: block; flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-panel); }
+.ev-bring { align-self: stretch; display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; border-radius: var(--r-panel); background: var(--surface); }
+.ev-bring ul { display: flex; flex-direction: column; gap: .75rem; padding: 0; list-style: none; }
+.ev-bring li { position: relative; padding-left: 1.5rem; }
+.ev-bring li::before { content: ""; position: absolute; left: 0; top: .5rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--blue-600); }
+.ev-notes { display: flex; flex-direction: column; gap: .5rem; }
+.ev-notes__btns { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: 1.25rem; }
+.ev-dl { padding-right: .375rem; }
+.ev-dl i { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: var(--lime); }
+.ev-more { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 2.5rem; }
+@media (max-width: 1024px) {
+  .ev-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-facts .ev-fact:last-child { grid-column: 1 / -1; }
+  .ev-grid { grid-template-columns: 1fr; }
+  .ev-cover__intro { grid-template-columns: 1fr; gap: 2rem; }
+  .ev-cover__cta { align-items: flex-start; }
+}
+@media (max-width: 768px) {
+  .ev-top { padding-bottom: 5.5rem; }
+  .ev-top__copy { padding-top: 2.5rem; gap: 1.125rem; }
+  .ev-top .h1 { font-size: 2.5rem; }
+  .ev-cover-wrap { margin-top: -3.5rem; }
+  .ev-cover__img { aspect-ratio: 4 / 3; }
+  .ev-cover__intro { padding: 1.75rem 1.5rem 2rem; }
+  .ev-detail { padding: 1.5rem 1rem; gap: 2rem; border-radius: var(--r-panel); }
+  .ev-table th, .ev-table td { padding: .875rem 1rem; }
+  .ev-table td:first-child { width: auto; }
+  .ev-bring { padding: 1.5rem; }
+  .ev-more { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .crumbs > a:first-child, .crumbs > a:first-child + svg { display: none; } }

@@ -14,6 +14,9 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOTION = !REDUCED;
 const FINE_HOVER = "(hover: hover) and (min-width: 1025px)";
 const FINE_POINTER = "(hover: hover) and (pointer: fine) and (min-width: 1025px)";
+// Phones and tablets: drop effects nobody can see on touch, and draw canvases at a lower resolution.
+const TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
+const CANVAS_DPR = () => Math.min(TOUCH ? 1.5 : 2, window.devicePixelRatio || 1);
 const SVGNS = "http://www.w3.org/2000/svg";
 const make = (tag, cls, attrs) => { const el = document.createElement(tag); if (cls) el.className = cls; if (attrs) for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
 const svgEl = (tag, attrs) => { const el = document.createElementNS(SVGNS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
@@ -408,7 +411,7 @@ const heroHalftone = () => {
     const w = section.offsetWidth;
     const h = Math.min(section.offsetHeight, 58.75 * remPx());
     vw = w / unit; vh = h / unit; cx = vw / 2; cy = vh * PULSE_CENTER_Y;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = CANVAS_DPR();
     Object.assign(canvas.style, { width: `${w}px`, height: `${h}px` });
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr * unit, 0, 0, dpr * unit, 0, 0);
@@ -703,7 +706,7 @@ const rollLabel = (link, { press = false } = {}) => {
   if (!textNode) return;
   const arrow = [...link.querySelectorAll('span[aria-hidden="true"]')].find((s) => s.textContent === "↑");
   const raw = textNode.textContent, text = raw.trim();
-  const box = make("span"); box.style.cssText = "position:relative;display:inline-block;white-space:nowrap;clip-path:inset(0 -0.2em)";
+  const box = make("span"); box.style.cssText = "position:relative;display:inline-block;white-space:nowrap;clip-path:inset(-0.1em -0.2em -0.28em)";
   const a = make("span"); a.style.display = "inline-block"; a.textContent = text;
   const b = make("span", "", { "aria-hidden": "true" }); b.style.cssText = "position:absolute;top:0;left:0;display:inline-block"; b.textContent = text;
   box.append(a, b);
@@ -771,11 +774,11 @@ const mobileMenu = () => {
   const sheet = make("div", "sheet", { role: "dialog", "aria-modal": "true", "aria-label": "Menu", "data-sheet": "", "data-lenis-prevent": "" });
   sheet.innerHTML =
     `<div class="sheet__dim" data-dim></div><div class="sheet__panel"><div class="sheet__top">` +
-    `<a class="logo" href="#top" style="color:var(--ink)"><svg viewBox="0 0 22 22" style="width:1.75rem;height:1.75rem"><rect x="1" y="13" width="5" height="8" rx="1.6" fill="#1f2126"/><rect x="8.5" y="7" width="5" height="14" rx="1.6" fill="#1f2126"/><rect x="16" y="1" width="5" height="20" rx="1.6" fill="#1a5edb"/></svg><span class="logo__text"><span class="logo__name">Business for Nature</span></span></a>` +
+    `<a class="logo" href="#top"><img src="img/op-logo-50.webp" width="823" height="283" alt="Ocean Park Hong Kong 香港海洋公園 · 50th anniversary" style="width:auto;height:2.75rem"></a>` +
     `<button type="button" class="menu-btn" style="display:flex;border-color:var(--ink)" aria-label="Close" data-close><svg viewBox="0 0 20 20" fill="none"><path d="M1 6.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1 13.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>` +
     `<nav>${navLinks.map((a) => `<div style="opacity:0;transform:translateY(8px)"><a class="dashes-x" href="${a.getAttribute("href")}">${a.textContent}</a></div>`).join("")}</nav>` +
     `<div class="lang"></div>` +
-    `<div class="sheet__actions dashes-x"><a class="btn btn--outline-ink" href="#" data-btn="outline-ink">${$(".login").textContent}</a><a class="btn btn--primary" href="#join" data-btn="primary">${$('.header .btn[href="#join"]').textContent}</a></div></div>`;
+    `<div class="sheet__actions dashes-x"><a class="btn btn--outline-ink" href="#" data-btn="outline-ink">${$(".login").textContent}</a><a class="btn btn--primary" href="${$(".header .btn--outline").getAttribute("href")}" data-btn="primary">${$(".header .btn--outline").textContent}</a></div></div>`;
   $(".lang", sheet).replaceWith($("[data-lang]").cloneNode(true));
   $$("[data-set-lang]", sheet).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === window.BFN_LANG)));
   document.body.appendChild(sheet);
@@ -826,6 +829,7 @@ const mobileMenu = () => {
 // OpenUp — framed blocks flatten from a tilt as they scroll in (scrubbed)
 // ---------------------------------------------------------------------------
 const openUp = (el) => {
+  if (TOUCH) return; // the 3D flatten repaints the whole block every frame on phones
   const RANGE = 0.7;
   let pose = { tilt: 0, from: 1 }, last = "";
   const readPose = () => { const css = getComputedStyle(html); pose = { tilt: parseFloat(css.getPropertyValue("--tilt-angle")) || 0, from: parseFloat(css.getPropertyValue("--tilt-scale")) || 1 }; last = ""; };
@@ -915,7 +919,7 @@ const lineFlow = (canvas) => {
       if (snap || !block.style.rotate) place();
       if (snap) shiftX = shiftTo;
     };
-    const layout = () => { w = canvas.offsetWidth; h = canvas.offsetHeight; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); refresh(true); };
+    const layout = () => { w = canvas.offsetWidth; h = canvas.offsetHeight; dpr = CANVAS_DPR(); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); refresh(true); };
     let front = Number.NaN, progress = 1, edge = revealDir === "up" ? 1 : 0;
     const advance = (dt) => {
       progress = 1;
@@ -1136,7 +1140,7 @@ const tierArt = (svg) => {
       const g = smooth(clamp01((av - starts[i]) / GROW));
       let rad = DOT_R + (PIXEL_R - DOT_R) * g;
       if (wv < 1) { const d = Math.hypot(cells[i][0] - oc, cells[i][1] - or); rad *= 1 - 0.38 * Math.exp(-((d - wv * 26) ** 2) / (2 * 1.6 * 1.6)) * (1 - wv); }
-      el.setAttribute("r", rad.toFixed(2)); el.setAttribute("fill-opacity", (DOT_OPACITY + (1 - DOT_OPACITY) * g).toFixed(3));
+      const rv = rad.toFixed(2); if (el.__r !== rv) { el.__r = rv; el.setAttribute("r", rv); el.setAttribute("fill-opacity", (DOT_OPACITY + (1 - DOT_OPACITY) * g).toFixed(3)); }
     });
   };
   a.onChange(render); w.onChange(render); render();
@@ -1234,8 +1238,7 @@ const aboutGrowth = () => {
         const g = smooth(clamp01((av - start) / GROW));
         let rad = DOT_R + (PIXEL_R - DOT_R) * g;
         if (wv < 1) rad *= 1 + 0.32 * Math.exp(-(((rows - 1 - r) - wv * (rows + 4)) ** 2) / 3) * (1 - wv * 0.6);
-        el.setAttribute("r", rad.toFixed(2));
-        el.style.opacity = (0.25 + 0.75 * g).toFixed(3);
+        const rv = rad.toFixed(2); if (el.__r === rv) return; el.__r = rv; el.setAttribute("r", rv); el.style.opacity = (0.25 + 0.75 * g).toFixed(3);
       });
     };
     a.onChange(render); w.onChange(render); render();
@@ -1415,12 +1418,13 @@ const footerReveal = () => {
   }, "0px 0px 25% 0px");
 };
 const cursorDots = () => {
+  if (TOUCH) { $("[data-cursor-dots]").remove(); return; }
   const canvas = $("[data-cursor-dots]"), main = canvas.closest("main"), ctx = canvas.getContext("2d");
   const fine = matchMedia(FINE_POINTER);
   const PITCH = 1.25, DOT = 0.22, WIDTH = 3.5, ALPHA = 0.4, TRAIL_LIFE = 0.8, TRAIL_STEP = 0.5, TRAIL_MAX = 140, FOLLOW = 0.35;
   let rem = 16, dpr = 1;
   const color = "#1a5edb";
-  const measure = () => { rem = remPx(); dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); };
+  const measure = () => { rem = remPx(); dpr = CANVAS_DPR(); canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); };
   measure();
   const pointer = { x: 0, y: 0, in: false }, head = { x: 0, y: 0 }, anchor = { x: 0, y: 0 }, trail = [];
   const clock = createFrameClock();
@@ -1682,37 +1686,36 @@ const decorate = () => {
 // Boot
 // ============================================================================
 decorate();
-heroHalftone();
+// inner pages (event.html) have no hero, chart or survey: homepage-only parts run only on the homepage
+const HOME = !!$("[data-halftone]");
+if (HOME) heroHalftone();
 mobileMenu();
 const scrollBar = headerScrollBar();
-megaMenu($("[data-site-header]"), $(".hero"));
+megaMenu($("[data-site-header]"), $(".hero") || $(".ev-top"));
 megaMenu($(".header", scrollBar), scrollBar, { inBar: true });
-rangeSwitch();
+if (HOME) rangeSwitch();
 $$("[data-rail]").forEach(cardRail);
 $$("[data-newsletter]").forEach(newsletterForm);
 $$("[data-card]").forEach(cardHover);
 $$("[data-flow]").forEach(lineFlow);
 $$("[data-art]").forEach(tierArt);
-aboutGrowth();
-tnfdSurvey();
-rollerBanner();
+if (HOME) { aboutGrowth(); tnfdSurvey(); rollerBanner(); }
 if (REDUCED) {
-  plotSeries("2026");
+  if (HOME) plotSeries("2026");
   $("[data-cursor-dots]").remove();
   $$("[data-end-pulse], [data-steps-plate], [data-lid-shade]").forEach((el) => el.remove());
   return;
 }
 html.classList.add("js-motion");
 const covered = runPreloader();
-heroEntrance(covered);
+if (HOME) heroEntrance(covered);
 enhanceLinks(document);
 $$("[data-pill-icon]").forEach(pillIcon);
 $$("[data-reveal]").forEach(reveal);
 $$("[data-heading]").forEach((frame) => { const m = $("[data-mask]", frame); if (!m) return; const lines = maskLines(m, { delay: 60, stagger: 90 }); playOnce(frame, () => lines.play()); });
 $$("[data-count]").forEach((el) => countUp(el, { waitPreloader: el.dataset.count === "preloader" }));
 $$("[data-parallax]").forEach(heroParallax);
-dashboardTilt();
-dashboardChart();
+if (HOME) { dashboardTilt(); dashboardChart(); }
 $$("[data-stage]").forEach(chartStage);
 $$("[data-fade-art]").forEach(fadeInArt);
 $$("[data-recall]").forEach(recallTimeline);

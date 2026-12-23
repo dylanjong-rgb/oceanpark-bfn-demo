@@ -3,6 +3,31 @@
 Newest first. Each entry says what was decided and why. All entries were decided by the React Digi design team
 during the demo build.
 
+## 2026-12-23
+
+**Event inner page (`event.html`).** Follows the order of Ocean Park's own event pages (oceanpark.com.hk, "All Events"):
+breadcrumb, centred title and date, wide photo with a blue intro under it, then a soft panel with key facts, a
+programme table with a blue header row, the meeting-point photo, notes and a terms button. Our tokens, type and
+components; our own demo content (the beach clean-up from the homepage), not Ocean Park's text or photos.
+Homepage-only scripts (hero, chart, survey, banner) now run only when the hero exists, so inner pages can share
+`js/app.js`.
+
+**Header logo in a white card, centred on the nav line.** Larger logo; the card's centre lines up with the nav and the
+buttons, and its left margin matches the right margin of the last button.
+
+**Ocean Park + 50th anniversary logo back, on white.** The organiser asked for its logo. The dark blue "50" disappears
+on the blue hero, and a CSS-whitened logo lost its detail, so the full-colour logo sits in a white card at the left of
+the header, on the same centre line as the nav and buttons, and sits in an "Organised by" card in the footer. The header shows only this logo: the three-bar mark and the
+"Business for Nature" text were removed from it. The brief named no header logo, and the mark was a demo placeholder,
+not a client asset; it now appears only in the preloader.
+
+**Phones made lighter.** On touch devices the cursor-dot canvas is removed, the dark blocks no longer tilt in 3D while
+scrolling, the hero tint uses a plain overlay instead of a colour blend, canvases draw at 1.5x instead of 2x, and the
+dot art only updates dots that change. Under a 4x CPU slow-down the slowest section went from 7 to about 20-30 fps.
+Touch targets got larger hit areas. Desktop is unchanged.
+
+**Cache-busting.** CSS and JS links carry `?v=` so GitHub Pages visitors get new versions.
+
 ## 2026-12-22
 
 **Design system site and hand-over list added.**

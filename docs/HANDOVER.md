@@ -24,6 +24,9 @@ Details live in the design system: open `ds/index.html` (run `python -m http.ser
 - Put motion start states under `.js-motion`, and skip motion when `REDUCED` is true.
 - Put English in the HTML with `data-i18n`, and add both Chinese versions to `js/i18n.js`.
 - Check 390 px and 1440 px, in all three languages, with no sideways scroll.
+- Keep phones light: heavy effects are switched off with `TOUCH` in `js/app.js`. New canvas or 3D effects must do the same.
+- `event.html` copies the header and footer of `index.html`. Change one, change the other.
+- Bump `?v=` on the CSS and JS links in `index.html` and `event.html` when you change them, or visitors keep the old cached files.
 - After changing pixel art in `js/app.js`, run `python tools/build-art-data.py .`.
 - Write each design change in `docs/DECISIONS.md` (newest first), and update `ds/` if a rule changed.
 - Keep the repo private. Commit in small steps with clear messages.
@@ -37,7 +40,8 @@ Details live in the design system: open `ds/index.html` (run `python -m http.ser
 - Don't add font sizes, fonts or weights outside the type scale. 600 only for small labels; never 700.
 - Don't cover the hero photos with heavy effects or a strong tint.
 - Don't add looping or bouncing motion for attention, or scroll-jacking.
-- Don't add the Ocean Park logo to the header. The header shows the scheme mark.
+- Don't recolour, crop or put the Ocean Park + 50th logo (`img/op-logo-50.webp`) straight on blue. It always sits on white:
+  the white card at the left of the header (centred on the nav line), the "Organised by" card in the footer.
 - Don't commit the RFQ or any tender file (`tender/` is ignored for a reason).
 - Don't copy or CC Ocean Park staff on anything from this repo.
 - Don't present sample figures, members or stories as real.
