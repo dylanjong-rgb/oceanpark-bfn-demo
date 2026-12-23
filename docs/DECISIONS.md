@@ -11,6 +11,9 @@ programme table with a blue header row, the meeting-point photo, notes and a ter
 components; our own demo content (the beach clean-up from the homepage), not Ocean Park's text or photos.
 Homepage-only scripts (hero, chart, survey, banner) now run only when the hero exists, so inner pages can share
 `js/app.js`.
+Visitors reach it from Activities > Conservation field days in the mega menu (tagged "Sample page"), from the
+same item under Activities in the phone menu, and from the first activity card on the homepage. Other menu items
+still say "Opens in the full site". To make another item a real link, add its page as the third value in `MEGA`.
 
 **Header logo in a white card, centred on the nav line.** Larger logo; the card's centre lines up with the nav and the
 buttons, and its left margin matches the right margin of the last button.

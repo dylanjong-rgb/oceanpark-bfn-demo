@@ -776,7 +776,9 @@ const mobileMenu = () => {
     `<div class="sheet__dim" data-dim></div><div class="sheet__panel"><div class="sheet__top">` +
     `<a class="logo" href="#top"><img src="img/op-logo-50.webp" width="823" height="283" alt="Ocean Park Hong Kong 香港海洋公園 · 50th anniversary" style="width:auto;height:2.75rem"></a>` +
     `<button type="button" class="menu-btn" style="display:flex;border-color:var(--ink)" aria-label="Close" data-close><svg viewBox="0 0 20 20" fill="none"><path d="M1 6.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1 13.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>` +
-    `<nav>${navLinks.map((a) => `<div style="opacity:0;transform:translateY(8px)"><a class="dashes-x" href="${a.getAttribute("href")}">${a.textContent}</a></div>`).join("")}</nav>` +
+    `<nav>${navLinks.map((a) => `<div style="opacity:0;transform:translateY(8px)"><a class="dashes-x" href="${a.getAttribute("href")}">${a.textContent}</a></div>` +
+      // pages the demo has get a sub-link under their section
+      (MEGA[megaKey(a)] || { pages: [] }).pages.filter((p) => p[2]).map((p) => `<div style="opacity:0;transform:translateY(8px)"><a class="sheet__sub" href="${p[2]}"><span>${megaText(p[0])}</span><em class="mega__live">${megaText(MEGA_LIVE)}</em></a></div>`).join("")).join("")}</nav>` +
     `<div class="lang"></div>` +
     `<div class="sheet__actions dashes-x"><a class="btn btn--outline-ink" href="#" data-btn="outline-ink">${$(".login").textContent}</a><a class="btn btn--primary" href="${$(".header .btn--outline").getAttribute("href")}" data-btn="primary">${$(".header .btn--outline").textContent}</a></div></div>`;
   $(".lang", sheet).replaceWith($("[data-lang]").cloneNode(true));
@@ -1546,19 +1548,22 @@ const MEGA = {
     lead: ["Field days, talks and projects with Ocean Park.", "與海洋公園一起的實地活動、講座及項目。", "与海洋公园一起的实地活动、讲座及项目。"],
     pages: [
       [["Activity calendar", "活動日曆", "活动日历"], ["What's on this month, by tier", "本月活動，按級別開放", "本月活动，按级别开放"]],
-      [["Conservation field days", "保育實地活動", "保育实地活动"], ["Beach clean-ups, planting and surveys", "海灘清潔、植樹及生態調查", "海滩清洁、植树及生态调查"]],
+      [["Conservation field days", "保育實地活動", "保育实地活动"], ["Beach clean-ups, planting and surveys", "海灘清潔、植樹及生態調查", "海滩清洁、植树及生态调查"], "event.html"],
       [["Talks and workshops", "講座與工作坊", "讲座与工作坊"], ["Learn from Ocean Park's specialists", "向海洋公園專家學習", "向海洋公园专家学习"]],
       [["News and resources", "新聞與資源", "新闻与资源"], ["Updates, guides and downloads", "最新消息、指南及下載", "最新消息、指南及下载"]],
     ],
   },
 };
 const MEGA_KEY = { "#about": "about", "#why": "why", "#tiers": "scheme", "#directory": "members", "#activities": "activities" };
+// inner pages link to "index.html#about"; both forms open the same panel
+const megaKey = (a) => MEGA_KEY[(a.getAttribute("href") || "").replace("index.html", "")];
+const MEGA_LIVE = ["Sample page", "示範頁面", "示范页面"];
 const MEGA_SOON = ["Opens in the full site", "正式網站開放", "正式网站开放"];
 const MEGA_NOTE = ["Preview of the section's pages", "此欄目的頁面預覽", "此栏目的页面预览"];
 const megaText = (t) => t[{ "zh-Hant": 1, "zh-Hans": 2 }[window.BFN_LANG] || 0];
 
 const megaMenu = (header, host, { inBar = false } = {}) => {
-  const links = $$(".nav a", header).filter((a) => MEGA_KEY[a.getAttribute("href")]);
+  const links = $$(".nav a", header).filter(megaKey);
   if (!links.length) return;
   const panel = make("div", "mega" + (inBar ? " mega--bar" : ""), { role: "region", "aria-label": "Section pages", "aria-hidden": "true" });
   panel.innerHTML = `<div class="mega__inner px-page"></div>`;
@@ -1571,10 +1576,13 @@ const megaMenu = (header, host, { inBar = false } = {}) => {
     v.innerHTML =
       `<div class="mega__head"><p class="mega__title"><span>${megaText(d.title)}</span></p><p class="mega__lead">${megaText(d.lead)}</p></div>` +
       `<span class="mega__rule" aria-hidden="true"></span>` +
-      `<ul class="mega__list">${d.pages.map((p, i) => `<li style="--i:${i}" aria-disabled="true"><span class="mega__n">0${i + 1}</span><span class="mega__txt"><b>${megaText(p[0])}</b><span>${megaText(p[1])}</span></span><span class="mega__go">${icon}</span><span class="mega__soon">${megaText(MEGA_SOON)}</span></li>`).join("")}</ul>` +
+      `<ul class="mega__list">${d.pages.map((p, i) => p[2]
+        // a page the demo has: a real link, tagged so visitors know it opens
+        ? `<li style="--i:${i}" class="is-live"><a href="${p[2]}"><span class="mega__n">0${i + 1}</span><span class="mega__txt"><b>${megaText(p[0])}<em class="mega__live">${megaText(MEGA_LIVE)}</em></b><span>${megaText(p[1])}</span></span><span class="mega__go">${icon}</span></a></li>`
+        : `<li style="--i:${i}" aria-disabled="true"><span class="mega__n">0${i + 1}</span><span class="mega__txt"><b>${megaText(p[0])}</b><span>${megaText(p[1])}</span></span><span class="mega__go">${icon}</span><span class="mega__soon">${megaText(MEGA_SOON)}</span></li>`).join("")}</ul>` +
       `<figure class="mega__media"><img src="${d.img}" alt=""><figcaption>${megaText(MEGA_NOTE)}</figcaption></figure>`;
     // sub-pages are a preview: a click only flashes "opens in the full site"
-    $$("li", v).forEach((li) => li.addEventListener("click", () => { li.classList.remove("is-soon"); void li.offsetWidth; li.classList.add("is-soon"); }));
+    $$("li[aria-disabled]", v).forEach((li) => li.addEventListener("click", () => { li.classList.remove("is-soon"); void li.offsetWidth; li.classList.add("is-soon"); }));
     return v;
   };
   let open = null, closeT = 0;
@@ -1605,7 +1613,7 @@ const megaMenu = (header, host, { inBar = false } = {}) => {
   };
   const fine = matchMedia(FINE_HOVER);
   links.forEach((a) => {
-    const key = MEGA_KEY[a.getAttribute("href")];
+    const key = megaKey(a);
     a.addEventListener("mouseenter", () => { if (fine.matches) show(key, a); });
     a.addEventListener("focus", () => { if (fine.matches) show(key, a); });
     a.addEventListener("click", () => hide());

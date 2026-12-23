@@ -683,3 +683,10 @@ html[lang^="zh"] .mega__title { letter-spacing: 0; font-weight: 600; }
   .ev-more { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .crumbs > a:first-child, .crumbs > a:first-child + svg { display: none; } }
+
+/* ---- menu links to pages the demo has (mega menu row, phone menu sub-link) ---- */
+.mega__list li.is-live { cursor: pointer; }
+.mega__list li.is-live > a { display: contents; }
+.mega__live { display: inline-flex; align-items: center; height: 1.25rem; margin-left: .625rem; padding: 0 .5rem; border-radius: 99rem; background: var(--lime); color: var(--ink); font-size: .6875rem; font-style: normal; font-weight: 600; letter-spacing: .02em; vertical-align: .15em; }
+.sheet nav a.sheet__sub { display: flex; align-items: center; gap: .625rem; height: 3rem; margin-top: -.5rem; padding-left: 1.25rem; font-size: 1.0625rem; color: var(--link); }
+.sheet__sub::before { content: ""; width: .5rem; height: .5rem; margin-left: -1.25rem; margin-right: .75rem; border-left: 1.5px solid var(--blue-300); border-bottom: 1.5px solid var(--blue-300); transform: translateY(-.15rem); }
